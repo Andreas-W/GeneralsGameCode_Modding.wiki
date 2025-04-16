@@ -2,7 +2,7 @@
 
 # Weapon.ini
 
-## Scatter Targer Improvements
+## Scatter Target Improvements
 Added new weapon parameters to tweak ScatterTargets
 
 * `ScatterTargetAligned = No` - (Aligns target pattern with the firing unit. Default = No)
