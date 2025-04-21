@@ -19,4 +19,4 @@ To avoid helicopters randomly dying via a chain reaction, we changed the conditi
 
 Changed conditions for _VehicleCrashesIntoNonBuildingWeaponTemplate_ to be fired on non-airborne collissions only. Added new parameter to restore default behavior
 
-- `**VehicleCrashWeaponAllowAirborne = No**` - (restores default behavior to also trigger VehicleCrashesIntoNonBuildingWeaponTemplate on airborne collissions. Not Recommended)
+- `VehicleCrashWeaponAllowAirborne = No` - (restores default behavior to also trigger VehicleCrashesIntoNonBuildingWeaponTemplate on airborne collissions. Not Recommended)
