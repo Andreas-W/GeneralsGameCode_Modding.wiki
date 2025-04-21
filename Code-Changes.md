@@ -1,7 +1,22 @@
-# Bug Fixes
+# Introduction
 
-## HelixContain module
+This page describes changes made to the default behavior of the code. This will be mostly bug fixes.
+We try to keep changes to a minimum. This list contains all changes that will affect the default behavior. 
+
+## Fixed HelixContain passenger fireports not working
+
+### Module: HelixContainUpdate
 
 Transports with HelixContain and fireports, now have their passenger correctly fire from the Firepoint bones
 
 Note: This requires the transport to have the FIREPOINTXX bones. It is not enough to put them on a portable Bunker object.
+
+## Changed default behavior for Airborne collissions in PhysicsUpdate 
+
+To avoid helicopters randomly dying via a chain reaction, we changed the conditions when "VehicleCrashesIntoNonBuildingWeaponTemplate" is fired. This wepaon should be triggered when an object (i.e. a dying helicopter) crashes into a ground vehicle, but it often triggers already mid air if the object collides with airborne projectiles, lasers or dummy objects. We changed the default behavior to ignore airborne collissions.
+
+### Module: PhysicsUpdate
+
+Changed conditions for _VehicleCrashesIntoNonBuildingWeaponTemplate_ to be fired on non-airborne collissions only. Added new parameter to restore default behavior
+
+- `**VehicleCrashWeaponAllowAirborne = No**` - (restores default behavior to also trigger VehicleCrashesIntoNonBuildingWeaponTemplate on airborne collissions. Not Recommended)
