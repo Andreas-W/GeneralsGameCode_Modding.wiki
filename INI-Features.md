@@ -4,11 +4,13 @@
 
 This works just like CostModiferUpgrade (Oil Refinery) to apply a global production time reduction for the given KindOf
 example:
-```Behavior = ProductionTimeModifierUpgrade ModuleTag_123
-  TriggeredBy = Upgrade_CostReduction  ; entry from upgrade.ini
-  EffectKindOf = VEHICLE  ; Units with this KindOf will be affected
-  Percentage = -20%  ; amount that build time will be reduced
-End```
+
+> Behavior = ProductionTimeModifierUpgrade ModuleTag_123
+>   TriggeredBy = Upgrade_CostReduction  ; entry from upgrade.ini
+>   EffectKindOf = VEHICLE  ; Units with this KindOf will be affected
+>   Percentage = -20%  ; amount that build time will be reduced
+> End
+
 
 Notes:
 - Does not stack with other bonus with the same value.
