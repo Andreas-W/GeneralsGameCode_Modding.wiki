@@ -3,6 +3,11 @@
 This page describes changes made to the default behavior of the code. This will be mostly bug fixes.
 We try to keep changes to a minimum. This list contains all changes that will affect the default behavior. 
 
+## Minor Laser visual improvements
+### Module: LaserDraw
+In vanilla ZH, a laser beam always moves along with the shooter's firebone, but the Muzzle particle system will stay in place.
+This has been changed. The muzzle particle system will now always move with the shooter's firebone along with the laser beam.
+
 ## Fixed HelixContain passenger fireports not working
 
 ### Module: HelixContainUpdate
