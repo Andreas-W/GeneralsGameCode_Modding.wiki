@@ -37,4 +37,4 @@ Note: This is can be used for continous laser weapons along with the new fade in
 
 ### Detonation FX and OCL
 
-* `ProjectileDetonationFX` and `ProjectileDetonationOCL` are now supported with lasers. FX and OCL will be created at the target location.
+* `ProjectileDetonationFX` and `ProjectileDetonationOCL` are now supported for lasers. FX and OCL will be created at the target location.
