@@ -27,3 +27,14 @@ Notes:
 - FXList will be aligned to the object's FireFX bone.
 - BulletTracer used in the FX will be aligned to the target.
 - TODO: Add flag to spawn FX at object's origin position instead.
+
+## Laser Improvements
+Added improvements for lasers.
+### Continuous Laser
+* `ContinuousLaserLoopTime = 0` - (time in ms. If this is > 0, the laser object will be kept and moved with the next shot, instead of creating a new laser object. Default = 0)
+
+Note: This is can be used for continous laser weapons along with the new fade in/out and grow/shrink parameters in LaserUpdate
+
+### Detonation FX and OCL
+
+* `ProjectileDetonationFX` and `ProjectileDetonationOCL` are now supported with lasers. FX and OCL will be created at the target location.
