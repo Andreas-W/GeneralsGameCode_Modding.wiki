@@ -1,5 +1,32 @@
 # Object Modules
 
+## New Module: ArmorDamageScalarUpdate
+
+This module was designed for a temporary armor buff ability. The module will apply a damage/armor scale value to every unit in the area for the given amount of time. In addition, various visual effects can be added.
+
+example:
+```
+Behavior = ArmorDamageScalarUpdate ModuleTag_01
+    AllowedAffectKindOf = VEHICLE STRUCTURE  ; (required; any object matching *any* of these KindOfs is a valid target)
+    ForbiddenAffectKindOf = INFANTRY  ; (optional; any object matching *any* of these KindOfs is an invalid target)
+    AffectsTargets = ALLIES NEUTRALS  ; (required; any combination of ALLIES, NEUTRALS, ENEMIES)
+    AffectAirborne = Yes   ; (default = Yes; Should this affect units currently in the air) 
+    BonusDuration = 10000     ; (required; How long effect lasts, in ms)
+    BonusRange = 100     ; (required; Radius of the effect)
+    ArmorDamageScalar = 0.9;   ; (default = 1.0; damage scalar to apply; 1.0 = no effect; 0.5 = takes half damage; 2.0 = takes double damage; min = 0.01)
+    EffectParticleSystem = <entry from particlesystem.ini>  ; (optional; apply particlesystem to affected objects. SystemLifeTime is scaled automatically. If VolumeType = BOX, the size will be changed to the object's geometry.)
+    OverrideDamageFX = <entry from damageFX.ini> ; (optional; change the object's DamageFX to this entry over the duration)
+    ScaleParticleSystem = Yes  ; (default = No; If enabled, the particle system's spawn rate will be adjusted for the object's size)
+    ApplyColorTint = Yes  ; (default = No; Apply a dark red color tint to the objects for the duration)
+End
+```
+### Notes:
+- This module is designed to be put on a dummy object marker, like for EmergencyRepair or Frenzy.
+- To correctly track the objects over the duration, the marker object needs to stay alive for the duration.
+Lifetime is tracked in the module itself. You do not need to add a lifetimeupdate as well. If the object is killed earlier, the effect will be removed from all units.
+- The effect is applied once at the beginning. Objects leaving or entering the radius later will not get the effect.
+- The module can be used to apply a damage increase to enemy units (i.e. lower their armor)
+
 ## New Module: ProductionTimeModiferUpgrade
 
 This works just like CostModiferUpgrade (Oil Refinery) to apply a global production time reduction for the given KindOf
