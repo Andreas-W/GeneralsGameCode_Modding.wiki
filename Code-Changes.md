@@ -3,6 +3,8 @@
 This page describes changes made to the default behavior of the code. This will be mostly bug fixes.
 We try to keep changes to a minimum. This list contains all changes that will affect the default behavior. 
 
+# Code Changes
+
 ## Minor Laser visual improvements
 ### Module: LaserDraw
 In vanilla ZH, a laser beam always moves along with the shooter's firebone, but the Muzzle particle system will stay in place.
