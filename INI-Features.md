@@ -7,7 +7,7 @@ Added new parameter to an object's WeaponSet definition
 
 # Object Modules
 
-## Improved Module: WeaponSetUpgrade
+## WeaponSetUpgrade
 Added new parameters for WeaponSetUpgrade
 * `WeaponSetFlag = <WeaponSetFlag>` - define which Weaponset to enable (default = PLAYER_UPGRADE)
 * `WeaponSetFlagsToClear = <WeaponSetFlag1> <WeaponSetFlag2> ..` - define which Weaponsets to disable
@@ -42,7 +42,7 @@ example:
 You can combine this with NeedsParkedAircraft to allow Jets to switch their ammo type when parked using multiple object upgrades.
 
 
-## Improved Module: ArmorUpgrade
+## ArmorUpgrade
 Added new parameters for ArmorUpgrade
 * `ArmorSetFlag = <ArmorSetFlag>` - define which Armorset to enable (default = PLAYER_UPGRADE)
 * `ArmorSetFlagsToClear = <ArmorSetFlag1> <ArmorSetFlag2> ..` - define which ArmorSets to disable
@@ -51,7 +51,7 @@ Added new parameters for ArmorUpgrade
 ArmorSetFlagsToClear can be used to switch between ArmorSets using multiple upgrades (see WeaponSetUpgrade).
 
 
-## Improved Module: MaxHealthUpgrade
+## MaxHealthUpgrade
 
 Added new parameter for MaxHealthUpgrade
 
@@ -61,7 +61,7 @@ Notes:
 * It is recommended to change all health upgrades to multiplicative as they will not be affected by other HP changes like veterancy, and can be freely stacked (and even reversed).
 * You can still use AddMaxHealth for additive boni, and could even combine it with MultiplyMaxHealth. The formula is `NewHP = (CurrentHP * MultiplyMaxHealth) + AddMaxHealth`.
 
-## New Module: ArmorDamageScalarUpdate
+## ArmorDamageScalarUpdate (New)
 
 This module was designed for a temporary armor buff ability. The module will apply a damage/armor scale value to every unit in the area for the given amount of time. In addition, various visual effects can be added.
 
@@ -88,7 +88,7 @@ Lifetime is tracked in the module itself. You do not need to add a lifetimeupdat
 - The effect is applied once at the beginning. Objects leaving or entering the radius later will not get the effect.
 - The module can be used to apply a damage increase to enemy units (i.e. lower their armor)
 
-## New Module: ProductionTimeModiferUpgrade
+## ProductionTimeModiferUpgrade (New)
 
 This works just like CostModiferUpgrade (Oil Refinery) to apply a global production time reduction for the given KindOf
 example:
