@@ -1,3 +1,27 @@
+# Enums
+
+## ArmorSetFlags
+Added new ArmorSetFlags:
+
+* `PLAYER_UPGRADE2`
+* `PLAYER_UPGRADE3`
+* `PLAYER_UPGRADE4`
+
+## WeaponSetFlags
+Added new WeaponSetFlags:
+
+* `PLAYER_UPGRADE2`
+* `PLAYER_UPGRADE3`
+* `PLAYER_UPGRADE4`
+(Note: There will be more in the future)
+
+## ConditionStates
+For each new WeaponSetFlag there is a corresponding ConditionState
+
+* `WEAPONSET_PLAYER_UPGRADE2`
+* `WEAPONSET_PLAYER_UPGRADE3`
+* `WEAPONSET_PLAYER_UPGRADE4`
+
 # Object Improvements
 
 ## WeaponSet
