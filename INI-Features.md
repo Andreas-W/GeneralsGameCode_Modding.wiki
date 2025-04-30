@@ -50,6 +50,12 @@ Added new parameters for ArmorUpgrade
 **Notes:**
 ArmorSetFlagsToClear can be used to switch between ArmorSets using multiple upgrades (see WeaponSetUpgrade).
 
+## LocomotorSetUpgrade
+Added new parameter for LocomotorSetUpgrade
+* `EnableUpgrade = No` - (if 'Yes' (default),  locomotor is switched to SET_NORMAL_UPGRADED; if 'No' locomotor is switched back to SET_NORMAL)
+
+**Notes:**
+This only allows for a single locomotor upgrade, but it can be toggled on/off with multiple upgrades. Freely selecting Locomotor sets might be added as well in the future, but there are currently some issues, as they wouldn't be persistent in some cases.
 
 ## MaxHealthUpgrade
 
