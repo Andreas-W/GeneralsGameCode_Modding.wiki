@@ -1,4 +1,43 @@
+# Object Improvements
+
+## WeaponSet
+
+
 # Object Modules
+
+## Improved Module: WeaponSetUpdate
+Added new parameters for WeaponSetUpdate
+* `WeaponSetFlag = <WeaponSetFlag>` - define which Weaponset to enable (default = PLAYER_UPGRADE)
+* `WeaponSetFlagsToClear = <WeaponSetFlag1> <WeaponSetFlag2> ..` - define which Weaponsets to disable
+* `NeedsParkedAircraft = No` - Units with JetAIUpdate need to be parked in hangar to research this upgrade
+
+### Notes:
+WeaponSetFlagsToClear can be used to switch between WeaponSets using multiple upgrades.
+example:
+
+```
+  Behavior = WeaponSetUpgrade ModuleTag_04a
+    WeaponSetFlag = PLAYER_UPGRADE
+    WeaponSetFlagsToClear = PLAYER_UPGRADE2 PLAYER_UPGRADE3
+	TriggeredBy = Upgrade_GLAWorkerFakeCommandSet
+    RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
+  End
+  
+  Behavior = WeaponSetUpgrade ModuleTag_04b
+    WeaponSetFlag = PLAYER_UPGRADE2
+    WeaponSetFlagsToClear = PLAYER_UPGRADE PLAYER_UPGRADE3
+	TriggeredBy = Upgrade_GLAWorkerRealCommandSet
+    RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
+  End
+  
+  Behavior = WeaponSetUpgrade ModuleTag_04c
+    WeaponSetFlag = PLAYER_UPGRADE3
+    WeaponSetFlagsToClear = PLAYER_UPGRADE PLAYER_UPGRADE2
+	TriggeredBy = Test_Upgrade_DummyToggle
+    RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
+  End
+```
+
 
 ## New Module: ArmorDamageScalarUpdate
 
