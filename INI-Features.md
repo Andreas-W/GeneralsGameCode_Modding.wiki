@@ -13,7 +13,7 @@ Added new parameters for WeaponSetUpgrade
 * `WeaponSetFlagsToClear = <WeaponSetFlag1> <WeaponSetFlag2> ..` - define which Weaponsets to disable
 * `NeedsParkedAircraft = No` - Units with JetAIUpdate need to be parked in hangar to research this upgrade
 
-### Notes:
+**Notes:**
 WeaponSetFlagsToClear can be used to switch between WeaponSets using multiple upgrades.
 example:
 
@@ -47,7 +47,7 @@ Added new parameters for ArmorUpgrade
 * `ArmorSetFlag = <ArmorSetFlag>` - define which Armorset to enable (default = PLAYER_UPGRADE)
 * `ArmorSetFlagsToClear = <ArmorSetFlag1> <ArmorSetFlag2> ..` - define which ArmorSets to disable
 
-### Notes:
+**Notes:**
 ArmorSetFlagsToClear can be used to switch between ArmorSets using multiple upgrades (see WeaponSetUpgrade).
 
 
@@ -57,7 +57,7 @@ Added new parameter for MaxHealthUpgrade
 
 * `MultiplyMaxHealth = 1.0` - (multiplier on the unit's current HP; default = 1.0 -> no change.)
 
-Notes:
+**Notes:**
 * It is recommended to change all health upgrades to multiplicative as they will not be affected by other HP changes like veterancy, and can be freely stacked (and even reversed).
 * You can still use AddMaxHealth for additive boni, and could even combine it with MultiplyMaxHealth. The formula is `NewHP = (CurrentHP * MultiplyMaxHealth) + AddMaxHealth`.
 
@@ -81,7 +81,7 @@ Behavior = ArmorDamageScalarUpdate ModuleTag_01
     ApplyColorTint = Yes  ; (default = No; Apply a dark red color tint to the objects for the duration)
 End
 ```
-### Notes:
+**Notes:**
 - This module is designed to be put on a dummy object marker, like for EmergencyRepair or Frenzy.
 - To correctly track the objects over the duration, the marker object needs to stay alive for the duration.
 Lifetime is tracked in the module itself. You do not need to add a lifetimeupdate as well. If the object is killed earlier, the effect will be removed from all units.
@@ -101,7 +101,7 @@ Behavior = ProductionTimeModifierUpgrade ModuleTag_123
 End
 ```
 
-Notes:
+**Notes:**
 - Does not stack with other bonus with the same value.
 - Does stack with bonus with different value.
 
