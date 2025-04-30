@@ -1,6 +1,8 @@
 # Object Improvements
 
 ## WeaponSet
+Added new parameter to an object's WeaponSet definition
+* `WeaponReloadSharedAcrossSets = No` - If a unit switched between weaponset, it's reload time and ammo count (in percent) will be kept. For instance Migs will not reload in air when they get BlackNapalm. 
 
 
 # Object Modules
@@ -19,24 +21,25 @@ example:
   Behavior = WeaponSetUpgrade ModuleTag_04a
     WeaponSetFlag = PLAYER_UPGRADE
     WeaponSetFlagsToClear = PLAYER_UPGRADE2 PLAYER_UPGRADE3
-	TriggeredBy = Upgrade_GLAWorkerFakeCommandSet
+    TriggeredBy = Upgrade_GLAWorkerFakeCommandSet
     RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
   End
   
   Behavior = WeaponSetUpgrade ModuleTag_04b
     WeaponSetFlag = PLAYER_UPGRADE2
     WeaponSetFlagsToClear = PLAYER_UPGRADE PLAYER_UPGRADE3
-	TriggeredBy = Upgrade_GLAWorkerRealCommandSet
+    TriggeredBy = Upgrade_GLAWorkerRealCommandSet
     RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
   End
   
   Behavior = WeaponSetUpgrade ModuleTag_04c
     WeaponSetFlag = PLAYER_UPGRADE3
     WeaponSetFlagsToClear = PLAYER_UPGRADE PLAYER_UPGRADE2
-	TriggeredBy = Test_Upgrade_DummyToggle
+    TriggeredBy = Test_Upgrade_DummyToggle
     RemovesUpgrades = Upgrade_GLAWorkerRealCommandSet Upgrade_GLAWorkerFakeCommandSet Test_Upgrade_DummyToggle
   End
 ```
+You can combine this with NeedsParkedAircraft to allow Jets to switch their ammo type when parked using multiple object upgrades.
 
 
 ## New Module: ArmorDamageScalarUpdate
