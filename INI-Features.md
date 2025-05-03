@@ -189,3 +189,11 @@ Note: This is can be used for continous laser weapons along with the new fade in
 ### Detonation FX and OCL
 
 * `ProjectileDetonationFX` and `ProjectileDetonationOCL` are now supported for lasers. FX and OCL will be created at the target location.
+
+# Object Creation List
+
+## XP and Weapon Bonus Propagation
+Added new parameters to CreateObject entries
+
+* `InheritsWeaponBonus = No` - (Created objects will inherit their current weapon bonus from their caller. This allows delayed weapon explosions to properly use the parent object's upgrades and veterancy.)
+* `ExperienceSinkForCaller = No` - (Any experience gained by the created object will be propagated to it's caller. This allows objects created by weapon's detonation OCL, like FireFields to gain XP for the shooter.)
