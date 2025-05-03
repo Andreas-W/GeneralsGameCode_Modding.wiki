@@ -173,8 +173,11 @@ Parameters:
 * `TriggeredDeathType` = <DeathType> - (default = NORMAL; The death type to use for the projectile object when the scatter shot is triggered.)
 * `ScatterFX` = <FXList> - (default = None; entry from FXList.ini to play when scatter shot is triggered.)
 
-
-
+*Notes:*
+- The weapon used for the scatter shot needs to have a clip size large enough to fire all shots.
+- When picking targets for the scatter shots, they need to be viable targets for the weapon's damage type.
+- When the original weapon targets an object, that original target will always be picked to fire a scatter weapon at.
+- This module can be used on non-projectile objects as well (using lifetime or instant triggers), e.g. to create an object that fires at multiple units in range simultaneously
 
 # Weapon.ini
 
