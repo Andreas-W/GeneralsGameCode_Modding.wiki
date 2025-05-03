@@ -3,6 +3,9 @@
 This page describes changes made to the default behavior of the code. This will be mostly bug fixes.
 We try to keep changes to a minimum. This list contains all changes that will affect the default behavior. 
 
+# Limits
+## Increased Upgrade Limit to 256
+
 # Code Changes
 
 ## Minor Laser visual improvements
