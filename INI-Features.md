@@ -151,6 +151,31 @@ Added parameters to specify grid animation. Currently only a 1xn grid is allowed
 
 Note: Usually both numbers would be the same. But having separate numbers allows to use an odd number of frames and still keep proper DDS texture sizes. E.g. you have a texture width of 512, with 8 frames of 64. But you only want 7 frames, so you can set TextureGridTotalColumns=8 and TextureGridColumns=7.
 
+## ScatterShotUpdate (New)
+
+New module intended for weapon projectiles, to allow scattering in mid air and fire multiple shots to targets within range.
+
+Parameters:
+* `Weapon` = <entry from weapon.ini> - (The weapon to be fired at targets.)
+* `NumShots` = <integer> - (default = 0; number of shots to fire)
+* `TargetSearchRadius` = <decimal> - (default = 0; range around the weapon's target location or object that we look for targets)
+* `TargetMinRadius` = <decimal> - (default = 0; minimum range targets need to be away from the original target)
+* `MaxShotsPerTarget` = <integer> - (default = 0; How many shots to fire at *each* target. 0 = randomly attack ground only; 1 = attack each target once; >1 when each target was attacked once, start from the beginning)
+* `PreferSimilarTargets` = <bool> - (default = No; Choose air or ground targets similar to the main target object. I.e. if we attack an air unit, all targets will be picked from air units first)
+* `PreferNearestTargets` = <bool> - (default = No; Prefer targets closest to the original target; Otherwise choose randomly)
+* `NoTargetsScatterRadius` = <decimal> - (default = 0; If not targets were found/picked, use this random scatter radius to attack the ground)
+* `AttackGroundWhenNoTargets` = <bool> - (default = yes; If Yes, when we run out of targets, fire randomly at the ground; If No, do not fire.)
+* `TriggerDistanceToTarget` = <real> - (default = 0; How close the projectile needs to be to the target to trigger the scatter shot.)
+* `TriggerLifetime` = <integer> - (default = 0; How long after the projectile was created to trigger the scatter shot. 0 = no limit.)
+* `TriggerOnImpact` = <bool> - (default = No; Trigger scatter shot on projectile impact.)
+* `TriggerInstantly` = <bool> - (default = No; Trigger scatter shot instantly after the projectile was created)
+* `StayAliveAfterTrigger` = <bool> - (default = No; The original weapon's projectile will stay alive after the scatter shot was triggered.)
+* `TriggeredDeathType` = <DeathType> - (default = NORMAL; The death type to use for the projectile object when the scatter shot is triggered.)
+* `ScatterFX` = <FXList> - (default = None; entry from FXList.ini to play when scatter shot is triggered.)
+
+
+
+
 # Weapon.ini
 
 ## Scatter Target Improvements
