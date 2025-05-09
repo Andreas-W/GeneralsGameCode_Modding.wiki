@@ -143,6 +143,7 @@ New parameters are added to allow the laser to grow/shrink or fade in/out
 * `BeamFadeOutDuration = 0`  - (time in ms. Alpha scalar is linear interpolated from 1 to 0 at the end of the beam's lifetime. Requires LifetimeUpdate)
 * `BeamGrowDuration = 0` - (time in ms. Beam width is linear interpolated from 0 to 1 over the given time at the start.)
 * `BeamShrinkDuration = 0` - (time in ms. Beam width is linear interpolated from 1 to 0 at the end of the beam's lifetime. Requires LifetimeUpdate)
+* `UseMultiLaserDraw = No` - (This flag is needed, if a Laser object has multiple LaserDraw modules, to correctly update all of them)
 
 ### W3DLaserDraw
 Added parameters to specify grid animation. Currently only a 1xn grid is allowed (i.e. multiple columns) to work together with scrollRate.
