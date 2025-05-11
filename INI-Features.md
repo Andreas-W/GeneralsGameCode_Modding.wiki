@@ -28,6 +28,23 @@ For each new WeaponSetFlag there is a corresponding ConditionState
 Added new parameter to an object's WeaponSet definition
 * `WeaponReloadSharedAcrossSets = No` - If a unit switched between weaponset, it's reload time and ammo count (in percent) will be kept. For instance Migs will not reload in air when they get BlackNapalm. 
 
+### AutoChooseSources
+Added new types for AutoChooseSources
+
+* `SYNC_TO_PRIMARY` - This weapon slot cannot fire on its own, but will be fired whenever PRIMARY is fired.
+* `SYNC_TO_SECONDARY` - This weapon slot cannot fire on its own, but will be fired whenever SECONDARY is fired.
+* `SYNC_TO_TERTIARY` - This weapon slot cannot fire on its own, but will be fired whenever TERTIARY is fired.
+
+Syncs a weapon slot to another. The weapon slot cannot be used except when it's parent weapon is fired. This ignores all conditions and checks of the synced weapon.
+
+Example:
+```
+Weapon = PRIMARY MainWeapon
+Weapon = SECONDARY SyncedWeapon
+AutoChooseSources = SECONDARY SYNC_TO_PRIMARY
+```
+In this example, the secondary weapon SyncedWeapon will not be used on its own. Whenever the unit attacks with its primary MainWeapon, the secondary weapon will be fired as well. This can be used for Aircraft to reliably fire multiple weapons on each attack.
+
 
 # Object Modules
 
