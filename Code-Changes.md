@@ -34,3 +34,8 @@ Changed conditions for _VehicleCrashesIntoNonBuildingWeaponTemplate_ to be fired
 ## Fixed wrong parking orientation for VTOL aircraft
 (Module: JetAIUpdate)
 Aircraft with VTOL behavior (NeedsRunway = No in JetAIUpdate) were turning the wrong way when reloading ammo in their parking spot. This is fixed.
+
+## Fixed Spectre Gunship getting selected for every player
+
+Fixed issue in SpectreGunshipDeploymentUpdate causing the gunship to get selected for every player.
+The gunship is now selected for the controlling player only.
