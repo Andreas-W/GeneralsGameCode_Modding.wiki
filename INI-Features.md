@@ -61,6 +61,19 @@ AutoChooseSources = SECONDARY SYNC_TO_PRIMARY
 In this example, the secondary weapon SyncedWeapon will not be used on its own. Whenever the unit attacks with its primary MainWeapon, the secondary weapon will be fired as well. This can be used for Aircraft to reliably fire multiple weapons on each attack.
 
 
+## AmmoPips style
+
+Added options to customize Ammo Pips, e.g. for Aircraft with a very large clip size.
+
+Added a new parameter for object definitions:
+
+* `AmmoPipsStyle = DEFAULT` - (Change the unit's display style for ammo pips to one of these:)
+  - `DEFAULT` - default ZH style; 1 yellow pip symbol for each shot.
+  - `PERCENTAGE_BAR` - display a yellow bar similar to the health bar, showing the ammo count in percent.
+  - `SINGLE` - default ZH pip visuals, but only show a single symbol regardless of clip size. Ammo count is displayed via fading yellow color.
+
+Note: This parameter might be moved to individual weapons in the future, to allow displaying ammo pips for multiple weapon slots at once.
+
 # Object Modules
 
 ## WeaponSetUpgrade
