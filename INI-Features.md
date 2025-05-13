@@ -212,6 +212,21 @@ Parameters:
 - When the original weapon targets an object, that original target will always be picked to fire a scatter weapon at.
 - This module can be used on non-projectile objects as well (using lifetime or instant triggers), e.g. to create an object that fires at multiple units in range simultaneously
 
+## Contain Modules
+
+Added new features for all contain modules. WeaponBonus types that are passed to passengers can now be configured.
+
+* `PassengerWeaponBonusList = <BONUS1> <BONUS2>` - (provide a list of WeaponBonus types that will be applied to the contained objects)
+
+Default values:
+- GarrisonContain: GARRISONED
+- TransportContain: CONTAINED
+
+Setting `PassengerWeaponBonusList = None` will override the default value.
+
+Note: HelixContain grants GARRISONED to its passengers in vanilla ZH. This is changed to CONTAINED. To restore vanilla behaviour you will need to manually set the bonus here.
+
+
 # Weapon.ini
 
 ## Scatter Target Improvements
