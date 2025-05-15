@@ -180,6 +180,12 @@ End
 - Does not stack with other bonus with the same value.
 - Does stack with bonus with different value.
 
+## ExperienceScalarUpgrade
+
+Added new parameter to modify XP value of a unit (i.e. XP that is gained for the enemy when the unit is killed)
+* `AddXPValueScalar = 0.0` - Additive modifier for XP value scalar. I.e.: XPValueNew = XPValueOld * (1.0 + AddXPValueScalar).
+
+
 ## Laser Improvements
 
 ### LaserUpdate
