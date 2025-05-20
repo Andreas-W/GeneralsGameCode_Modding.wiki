@@ -12,11 +12,11 @@ Vanilla behavior can be restored with this parameter:
 
 Colors for tint effects (E.g. frenzy) can be defined here.
 
-*`TintStatus = <TintStatusType>  <Tint Color>   <Tint Color (Infantry)>   <Fade in Frames>   <Fade out Frames>``
+* `TintStatus = <TintStatusType>  <Tint Color>   <Tint Color (Infantry)>   <Fade in Frames>   <Fade out Frames>``
 
 Example:
 
-*`TintStatus = SHIELDED  R:-0.1 G:-0.2 B:-0.2  R:-0.1 G:-0.2 B:-0.2  30  30`
+* `TintStatus = SHIELDED  R:-0.1 G:-0.2 B:-0.2  R:-0.1 G:-0.2 B:-0.2  30  30`
 
 Notes:
 * Colors are defined separately for Infantry. Due to different shading it might be needed to finetune values for infantry.
