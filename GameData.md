@@ -10,7 +10,7 @@ Vanilla behavior can be restored with this parameter:
 
 ## Color Tint (TintStatus) definitions
 
-Colors for tint effects (E.g. frenzy) can be defined here.
+Colors for tint effects (E.g. frenzy) can be defined here. You can define multiple entries for different types.
 
 * `TintStatus = <TintStatusType>  <Tint Color>   <Tint Color (Infantry)>   <Fade in Frames>   <Fade out Frames>`
 
