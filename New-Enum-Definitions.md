@@ -1,4 +1,4 @@
-# Enums
+# New Enum Values
 
 ## ArmorSetFlags
 Added new ArmorSetFlags:
