@@ -36,3 +36,31 @@ Added new WeaponBonus types for the following conditions:
 Bonus values can be defined in GameData.ini (no bonus by default). Example:
 
 `WeaponBonus = CONTAINED RANGE 125%`
+
+# New Enum Types
+
+## TintStatus Types
+TintStatus is used to define color tint effects for various game mechanics (e.g. Frenzy).
+Most entries are unused by default.
+
+The colors for each type can be defined in in GameData.ini. The TintStatus types that are used in vanilla ZH have their default values hardcoded, but they can be overriden in GameData.ini.
+
+Values:
+* `DISABLED` - Used for Disabled units
+* `IRRADIATED`
+* `POISONED`
+* `GAINING_SUBDUAL_DAMAGE` - Used for units being disabled
+* `FRENZY` - Used for Frenzy
+* `SHIELDED`
+* `DEMORALIZED`
+* `BOOST`
+* `EXTRA1`
+* `EXTRA2`
+* `EXTRA3`
+* `EXTRA4`
+* `EXTRA5`
+* `EXTRA6`
+* `EXTRA7`
+* `EXTRA8`
+
+
