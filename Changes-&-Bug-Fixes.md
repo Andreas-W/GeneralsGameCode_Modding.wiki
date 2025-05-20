@@ -4,7 +4,7 @@ This page describes changes made to the default behavior of the code. This will 
 We try to keep changes to a minimum. This list contains all changes that will affect the default behavior. 
 
 # Limits
-## Increased Upgrade Limit to 256
+## Increased Upgrade Limit to 1024
 
 # Code Changes
 
