@@ -207,13 +207,13 @@ Setting `PassengerWeaponBonusList = None` will override the default value.
 Note: HelixContain grants GARRISONED to its passengers in vanilla ZH. This is changed to CONTAINED. To restore vanilla behaviour you will need to manually set the bonus here.
 
 ## ObjectExtend
-Allows to use inheritence in the parser use "ObjectExtend" instead of Object, similar to ObjectReskin
+Allows to use inheritence in the parser. `ObjectExtend` is similar to `ObjectReskin` but inherit all modules and allow modifications. The parent object must be defined before the ObjectExtend.  
 
-`ObjectExtend NewObject ObjectToInheritFrom`
-will inherit all fields an modules.
+Syntax: `ObjectExtend NewObject ObjectToInheritFrom`  
 
-Use `RemoveModule ModuleTag_xx` to remove a module inherited from the parent.
-WeaponSet and ArmorSet are inherited, but if you define another one in the child, the inherited set is removed.
+Use `RemoveModule ModuleTag_xx` to remove a module inherited from the parent.  
+WeaponSet and ArmorSet are inherited, but if you define another one in the child, the inherited sets are removed.  
+If the parent has multiple WeaponSets all will be removed from the child if the child defines one. 
 
 Examples:  
 ```
