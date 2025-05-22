@@ -206,3 +206,66 @@ Setting `PassengerWeaponBonusList = None` will override the default value.
 
 Note: HelixContain grants GARRISONED to its passengers in vanilla ZH. This is changed to CONTAINED. To restore vanilla behaviour you will need to manually set the bonus here.
 
+## ObjectExtend
+Allows to use inheritence in the parser use "ObjectExtend" instead of Object, similar to ObjectReskin
+
+`ObjectExtend NewObject ObjectToInheritFrom`
+will inherit all fields an modules.
+
+Use `RemoveModule ModuleTag_xx` to remove a module inherited from the parent.
+WeaponSet and ArmorSet are inherited, but if you define another one in the child, the inherited set is removed.
+
+Examples:  
+```
+ObjectExtend ZExtendedTank Chem_GLAVehicleRadarVan  
+  ; *** ART Parameters ***  
+  SelectPortrait = SNHacker2_L ;define other icons  
+  ButtonImage = SNHacker2  
+    
+  RemoveModule ModuleTag_01 ; Remove the parent's draw  
+  
+  Draw = W3DTankDraw ModuleTag_1337 ; add a new draw  
+    OkToChangeModelColor = Yes  
+    DefaultConditionState  
+      Model = NVInferno  
+      Turret = Turret  
+      TurretPitch = TurretEL01  
+      WeaponFireFXBone = PRIMARY Muzzle  
+      WeaponRecoilBone = PRIMARY Barrel  
+      WeaponLaunchBone = PRIMARY Muzzle  
+      HideSubObject = PARTSUP TurretEl02  
+      ShowSubObject = TurretEL01 TURRETPARTS  
+    End  
+    ConditionState = RUBBLE REALLYDAMAGED  
+      Model = NVInferno_D  
+    End  
+    TrackMarks = EXTnkTrack.tga  
+    TreadAnimationRate = 2.0  
+  End  
+  Draw = W3DModelDraw ModuleTag_0123 ; add a second draw (tree on top)  
+    DefaultConditionState  
+      Model = PTOak01  
+    End  
+  End  
+  Prerequisites ; change the prerequisites  
+    Object = Tank_ChinaCommandCenter TEST_MODE  
+  End  
+  WeaponSet ; define new weaponset, all parent inherited weapons are cleared  
+    Conditions = None  
+    Weapon = PRIMARY Tank_InfernoCannonGun  
+  End  
+  RemoveModule ModuleTag_Stealth ; Remove the stealth update inherited from the parent  
+End  
+ObjectExtend ZExtendedTank2 ZExtendedTank  ; inherit again
+  RemoveModule ModuleTag_0123  ; remove the tree draw
+  WeaponSet  ; replaces all weaponset
+    Conditions = None  
+    Weapon = PRIMARY MarauderTankGun  
+  End  
+  ArmorSet  ; replaces all armor sets
+    Conditions = None  
+    Armor = TruckArmorExtended  
+    DamageFX = TankDamageFX  
+  End  
+End  
+```
