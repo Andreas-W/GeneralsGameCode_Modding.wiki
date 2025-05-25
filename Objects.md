@@ -37,6 +37,23 @@ Note: This parameter might be moved to individual weapons in the future, to allo
 
 # Object Modules
 
+## AIUpdateInterface (And all other AIUpdate types)
+
+New experimental parameter:
+* `PreferredAttackAngle = <angle> [MIRRORED]` - (mirrored keyword is optional)
+When a unit turns to attack, it will attempt to turn to this angle. If mirrored is enable it can also use the same angle +180°. Possibly useful for battleship setups with multiple turrets. Only works for locomotors that can turn in place (minTurnSpeed = 0)
+Note: this is NOT needed for limited turret angles (See below). Units will follow the actual turret angles when trying to attack.
+
+### Turret
+New paramters for Turret or AltTurret entries
+* `MinTurretAngle = 0` - Minimum angle the turret is allowed to turn
+* `MaxTurretAngle = 0` - Maximum angle the turret is allowed to turn
+Notes:
+- for backwards facing configurations, MaxTurretAngle can be > MinTurretAngle; Currently this is not working 100% reliably
+- Remove the angle limit lines to use unlimited angle. A value of 0 will use 0 as limit.
+- If the turret cannot turn to the front (e.g. side mounted gun on a helicopter), the unit will attempt to turn to the turret's firing arc
+  - this feature only works for locomotors that can turn in place (minTurnSpeed = 0)
+
 ## WeaponSetUpgrade
 Added new parameters for WeaponSetUpgrade
 * `WeaponSetFlag = <WeaponSetFlag>` - define which Weaponset to enable (default = PLAYER_UPGRADE)
