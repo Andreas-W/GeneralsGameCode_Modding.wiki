@@ -156,13 +156,16 @@ New parameters are added to allow the laser to grow/shrink or fade in/out
 * `BeamGrowDuration = 0` - (time in ms. Beam width is linear interpolated from 0 to 1 over the given time at the start.)
 * `BeamShrinkDuration = 0` - (time in ms. Beam width is linear interpolated from 1 to 0 at the end of the beam's lifetime. Requires LifetimeUpdate)
 * `UseMultiLaserDraw = No` - (This flag is needed, if a Laser object has multiple LaserDraw modules, to correctly update all of them)
+* `UseHouseColoredParticles = No` - (Apply house colored tint to the laser's muzzle and target particle systems)
 
 ### W3DLaserDraw
 Added parameters to specify grid animation. Currently only a 1xn grid is allowed (i.e. multiple columns) to work together with scrollRate.
 * `TextureGridTotalColumns = 1` - (total number of columns in the texture)
 * `TextureGridColumns = 1` - (actual number of columns used for the animation)
+* `UseHouseColorOuter = No` - (apply house color to the laser's outer color)
+* `UseHouseColorOuter = No` - (apply house color to the laser's inner color)
 
-Note: Usually both numbers would be the same. But having separate numbers allows to use an odd number of frames and still keep proper DDS texture sizes. E.g. you have a texture width of 512, with 8 frames of 64. But you only want 7 frames, so you can set TextureGridTotalColumns=8 and TextureGridColumns=7.
+Note: Usually both TextureGridColumns and TextureGridTotalColumns  numbers would be the same. But having separate numbers allows to use an odd number of frames and still keep proper DDS texture sizes. E.g. you have a texture width of 512, with 8 frames of 64. But you only want 7 frames, so you can set TextureGridTotalColumns=8 and TextureGridColumns=7.
 
 ## ScatterShotUpdate (New)
 
