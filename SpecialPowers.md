@@ -10,7 +10,8 @@
 * SPECIAL_CHRONOSPHERE
 
 ## New Parser Fields:
-`BehaviorEnum = <OTHER ENUM>` ;Used to set how a new SpecialPower behaves, new enums will be like "SPECIAL_NEUTRON_MISSILE", with this field another behavior can be set, there is a lot of hardcoded stuff in the exe.
+`BehaviorEnum = <OTHER ENUM>`  
+Used to set how a new SpecialPower behaves, new enums will be like "SPECIAL_NEUTRON_MISSILE", with this field another behavior can be set, there is a lot of hardcoded stuff in the exe.
 
 `EvaDetectedOwn = <Name of eva event>`  
 `EvaDetectedAlly = <Name of eva event>`  
