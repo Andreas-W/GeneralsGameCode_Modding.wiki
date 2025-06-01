@@ -184,6 +184,18 @@ Added parameters to specify grid animation. Currently only a 1xn grid is allowed
 
 Note: Usually both TextureGridColumns and TextureGridTotalColumns  numbers would be the same. But having separate numbers allows to use an odd number of frames and still keep proper DDS texture sizes. E.g. you have a texture width of 512, with 8 frames of 64. But you only want 7 frames, so you can set TextureGridTotalColumns=8 and TextureGridColumns=7.
 
+## MissileAI improvements
+
+Added new parameters to MissileAIUpdate module:
+
+* `RandomPathOffset = 0.0` - distance in meters. Missile projectils will spread out randomly to fly a random arc pattern for more interesting visuals.
+
+* `ZCorrectionFactor = 2.0 - Missiles attacking air units will have their direction shifted upwards by this factor. (2.0 is vZH default)
+
+Notes:
+- *ZCorrectionFactor* is what causes AA missiles in vZH to be never aligned to the launcher. For units with actual fire pitch (e.g. Patriot), it is recommended to set this value to 0. For units that cannot pitch (e.g. Missile Defender) a value between 1 and 2 is recommended.
+
+
 ## ScatterShotUpdate (New)
 
 New module intended for weapon projectiles, to allow scattering in mid air and fire multiple shots to targets within range.
