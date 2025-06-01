@@ -39,3 +39,7 @@ Aircraft with VTOL behavior (NeedsRunway = No in JetAIUpdate) were turning the w
 
 Fixed issue in SpectreGunshipDeploymentUpdate causing the gunship to get selected for every player.
 The gunship is now selected for the controlling player only.
+
+## Fixed Decal Shadows being applied multiple times
+
+Fixed issue for units with texture based shadows (SHADOW_DECAL, SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL) where the shadow decal is applied multiple times if the unit has multiple draw modules. Now only 1 instance of the shadow is applied.
