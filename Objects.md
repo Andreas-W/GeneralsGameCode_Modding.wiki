@@ -226,6 +226,33 @@ Setting `PassengerWeaponBonusList = None` will override the default value.
 
 Note: HelixContain grants GARRISONED to its passengers in vanilla ZH. This is changed to CONTAINED. To restore vanilla behaviour you will need to manually set the bonus here.
 
+## RadiusDecalBehavior (New)
+
+New module to create a radius decal that follows a unit. Can be triggered via upgrade.
+
+Example:
+```
+Behavior = RadiusDecalBehavior ModuleTag_decal1
+    TriggeredBy = <Upgrade entry>  ; Optional
+    ; < All other basic upgrade entries (ConflictsWith, RemovesUpgrades, FXListUpgrade, RequiresAllTriggers) >
+    StartsActive = No  ; Set to yes, to enable initially
+    Radius = 100.0 ; (radius in meters)
+    RadiusDecal   ; Decal Template, Same parameters as DeliveryDecal in OCL ini
+      Texture           = SCCFuelAirBomb_USA   ; Texture name
+      Style             = SHADOW_ALPHA_DECAL   ; SHADOW_DECAL, SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL
+      OpacityMin        = 25%    ; default = 100%, Opacity will move between min and max
+      OpacityMax        = 50%    ; default = 100%
+      OpacityThrobTime  = 500    ; default = 1000
+      Color             = R:255 G:0 B:0 A:255 
+      OnlyVisibleToOwningPlayer = Yes     ; Disable to make the decal visible to all players
+      End
+  End
+```
+Note: This module reacts to the upgrade being removed (by a different upgrade). This means you can make the decal toggle on/off.
+
+
+# Misc Improvements
+
 ## ObjectExtend
 Allows to use inheritence in the parser. `ObjectExtend` is similar to `ObjectReskin` but inherit all modules and allow modifications. The parent object must be defined before the ObjectExtend.  
 
