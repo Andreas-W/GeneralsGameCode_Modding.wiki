@@ -184,17 +184,24 @@ Added parameters to specify grid animation. Currently only a 1xn grid is allowed
 
 Note: Usually both TextureGridColumns and TextureGridTotalColumns  numbers would be the same. But having separate numbers allows to use an odd number of frames and still keep proper DDS texture sizes. E.g. you have a texture width of 512, with 8 frames of 64. But you only want 7 frames, so you can set TextureGridTotalColumns=8 and TextureGridColumns=7.
 
-## MissileAI improvements
+## MissileAIUpdate
 
 Added new parameters to MissileAIUpdate module:
 
 * `RandomPathOffset = 0.0` - distance in meters. Missile projectils will spread out randomly to fly a random arc pattern for more interesting visuals.
 
-* `ZCorrectionFactor = 2.0 - Missiles attacking air units will have their direction shifted upwards by this factor. (2.0 is vZH default)
+* `ZCorrectionFactor = 2.0` - Missiles attacking air units will have their direction shifted upwards by this factor. (2.0 is vZH default)
+
+* `ApplyLauncherBonus = No` - Any extra weapon that is fired from the projectile (On death, fireweaponupdate, etc.) will inherit the shooter's weapon bonus values 
 
 Notes:
 - *ZCorrectionFactor* is what causes AA missiles in vZH to be never aligned to the launcher. For units with actual fire pitch (e.g. Patriot), it is recommended to set this value to 0. For units that cannot pitch (e.g. Missile Defender) a value between 1 and 2 is recommended.
 
+## DumbProjectileBehavior
+
+New parameters:
+
+* `ApplyLauncherBonus = No` - Any extra weapon that is fired from the projectile (On death, fireweaponupdate, etc.) will inherit the shooter's weapon bonus values 
 
 ## ScatterShotUpdate (New)
 
@@ -262,6 +269,19 @@ Behavior = RadiusDecalBehavior ModuleTag_decal1
 ```
 Note: This module reacts to the upgrade being removed (by a different upgrade). This means you can make the decal toggle on/off.
 
+## ParkingPlaceBehavior
+
+Added new features and parameters to ParkingPlaceBehavior (Airfield)
+
+* `ParkedUnitsDamageScalar = 1.0` - scalar for damage taken applied to all parked aircraft (0.9 = only take 90% of damage)
+* `ParkedUnitsDamageScalarUpgraded = 1.0` - same as above, after upgrade
+* `DamageScalarUpgradedTriggeredBy = <upgrade name>` - upgrade to trigger the upgraded scalar value
+* `RequiredKindOf = <KindOf list>` - if set, only aircraft that has these KindOfs is allowed to dock here
+* `ForbiddenKindOf = <KindOf list>` - if set, aircraft that has these KindOfs is not allowed to dock here.
+
+Notes:
+* ParkedUnitsDamageScalar can be used to apply an upgrade that grants damage protection to parked aircraft
+* Required/Forbidden KindOf can be used to allow only specific kinds of aircraft to land (i.e. to use different sizes, or differ between VTOL/Regular jets)
 
 # Misc Improvements
 
