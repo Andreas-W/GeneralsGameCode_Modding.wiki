@@ -4,9 +4,16 @@
 New weapon slots were added for 8 slots in total
 In addition to PRIMARY, SECONDARY, TERTIARY, you can use
 * `WEAPON_FOUR`
-* `WEAPON_FOUR`
-* `WEAPON_FOUR`
-* `WEAPON_FOUR`
+* `WEAPON_FIVE`
+* `WEAPON_SIX`
+* `WEAPON_SEVEN`
+* `WEAPON_EIGHT`
+
+For conditionstates (e.g. FIRING_A) you can use the letters D-H for the new types.
+
+For Stealth forbidden conditions, you can use "FIRING_WEAPON_FOUR", etc.
+
+For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
 ## ArmorSetFlags
 Added new ArmorSetFlags:
