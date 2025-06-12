@@ -141,6 +141,30 @@ Lifetime is tracked in the module itself. You do not need to add a lifetimeupdat
 - The effect is applied once at the beginning. Objects leaving or entering the radius later will not get the effect.
 - The module can be used to apply a damage increase to enemy units (i.e. lower their armor)
 
+
+## CostModiferUpgrade
+
+New Parameters added. Example:
+
+```
+Behavior = CostModiferUpgrade ModuleTag_123
+  TriggeredBy = Upgrade_CostReduction  ; entry from upgrade.ini
+  EffectKindOf = VEHICLE  ; Units with this KindOf will be affected
+  Percentage = -20%  ; amount that cost will be reduced
+  IsOneShotUpgrade = No  ; (NEW) Is this a one time global upgrade, or should it be removed when the object dies or changes owner?
+  BonusStacksWith = DIFFERENT_VALUE  ; (NEW) Stacking behavior when multiple bonus sources exist
+End
+```
+
+** BonusStacksWith types **
+* `DIFFERENT_VALUE` - Default behavior: Does not stack with other bonus with the same value. Does stack with bonus with different value.
+* `OTHER_TYPE` - Does stack with bonus from other type of unit with the same value. Does not stack with bonus from the same type of unit. I.e. Multiple OilRefineries would not stack, but a Refinery would stack with an IndustrialPlant if it had the same value.
+* `SAME_TYPE` - Bonus from multiple sources of the same type will stack. I.e. Owning multiple Refineries grants additional bonus.
+
+**Notes:**
+- Bonus stacking is additive, not multiplicative
+
+
 ## ProductionTimeModiferUpgrade (New)
 
 This works just like CostModiferUpgrade (Oil Refinery) to apply a global production time reduction for the given KindOf
@@ -151,12 +175,10 @@ Behavior = ProductionTimeModifierUpgrade ModuleTag_123
   TriggeredBy = Upgrade_CostReduction  ; entry from upgrade.ini
   EffectKindOf = VEHICLE  ; Units with this KindOf will be affected
   Percentage = -20%  ; amount that build time will be reduced
+  IsOneShotUpgrade = No  ; Is this a one time global upgrade, or should it be removed when the object dies or changes owner?
+  BonusStacksWith = DIFFERENT_VALUE  ; Stacking behavior when multiple bonus sources exist
 End
 ```
-
-**Notes:**
-- Does not stack with other bonus with the same value.
-- Does stack with bonus with different value.
 
 ## ExperienceScalarUpgrade
 
@@ -282,6 +304,32 @@ Added new features and parameters to ParkingPlaceBehavior (Airfield)
 Notes:
 * ParkedUnitsDamageScalar can be used to apply an upgrade that grants damage protection to parked aircraft
 * Required/Forbidden KindOf can be used to allow only specific kinds of aircraft to land (i.e. to use different sizes, or differ between VTOL/Regular jets)
+
+## UnitProductionBonusUpgrade (New)
+
+This upgrade module allows to set a cost and/or build time modifier for individual types of units. This affects the whole player and not just individual factories.
+
+Parameters:
+* `<All common upgrade params; e.g. TriggeredBy>`
+* `CostModifierPercentage = 0` - Percentage amount that the unit's costs are modified
+* `BuildTimeModifierPercentage = 0` - Percentage amount that the unit's build time is modified
+* `UnitTemplateName = <Name of an Object>` - The unit to apply this bonus to. (multiple lines are allowed)
+
+**Example**
+```
+Behavior = UnitProductionBonusUpgrade ModuleTag_01
+  TriggeredBy = Upgrade_CostReduction   ; The upgrade trigger
+  CostModifierPercentage = -40%    ; Cost is reduced by 40%
+  BuildTimeModifierPercentage = -80%    ; Build time is reduced by 80%
+  UnitTemplateName = Tank_ChinaInfantryRedguard    ; The units this bonus applies to
+  UnitTemplateName = Tank_ChinaTankBattleMaster
+End
+```
+
+**Notes**
+- This upgrade is currently not removable, i.e. it will not work like the CostModifierUpgrade module for Tech OilRefinery. It's only suitable as a global upgrade for now
+
+
 
 # Misc Improvements
 
