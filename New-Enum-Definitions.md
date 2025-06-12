@@ -47,6 +47,10 @@ New kindofs were added. These do not serve any internal purposes beyond classifi
 * `EXTRA15`
 * `EXTRA16`
 
+## Locomotor Sets
+
+* `LOCOMOTORSET_VTOL` - This is used for VTOL aircraft for takeoff and landing. This should be a HOVER (=helicopter) locomotor, so a jet with WINGS locomotor can properly land and take off.
+
 ## ArmorSetFlags
 Added new ArmorSetFlags:
 
