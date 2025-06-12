@@ -31,9 +31,16 @@ Changed conditions for _VehicleCrashesIntoNonBuildingWeaponTemplate_ to be fired
 
 - `VehicleCrashWeaponAllowAirborne = No` - (restores default behavior to also trigger VehicleCrashesIntoNonBuildingWeaponTemplate on airborne collissions. Not Recommended)
 
-## Fixed wrong parking orientation for VTOL aircraft
+## VTOL Improvements
 (Module: JetAIUpdate)
-Aircraft with VTOL behavior (NeedsRunway = No in JetAIUpdate) were turning the wrong way when reloading ammo in their parking spot. This is fixed.
+
+VTOL Aircraft = Aircraft which needs parking space in airfields but with NeedsRunway = No in JetAIUpdate.
+
+Various fixes and improvements:
+
+* Add support for Jets (WINGS locomotor) to land/take off without runways. Previously only aircraft with HOVER locomotor could park/land. This requires a HOVER locomotor in locomotor set SET_VTOL.
+* Slightly changed landing and takeoff behavior of all VTOL aircraft. Vertical take off now takes slightly longer.
+* Fixed wrong parking orientation for VTOL aircraft. VTOL aircraft were turning the wrong way when reloading ammo in their parking spot. This is fixed.
 
 ## Fixed Spectre Gunship getting selected for every player
 
