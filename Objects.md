@@ -225,6 +225,34 @@ New parameters:
 
 * `ApplyLauncherBonus = No` - Any extra weapon that is fired from the projectile (On death, fireweaponupdate, etc.) will inherit the shooter's weapon bonus values 
 
+## FreeFallProjectilBehavior
+New type of projectile module that mimics the behavior of Bombs dropped by genpowers.
+Projectiles will move based on physics, making it suitable for carpet bomb or strafing run aircraft weapons.
+On collision, the weapon's damage and detonation effects are applied.
+
+Example:
+```
+Behavior = FreeFallProjectileBehavior ModuleTag_009
+   MaxLifespan = 10000  ; Maximum lifetime of the object
+   TumbleRandomly = No  ; Adds random rotation, same as for DumbProjectileBehavior
+   CourseCorrectionScalar = 1.0   ; guide the bomb towards the intended target. 1=no homing, 0=snapto; 0.99=smooth, 0.95=too-fast
+   UseWeaponSpeed = No   ; apply additional speed from the unit's weapon
+   ExitPitchRate = 0 ; Angle tilt per second to apply (respects centerOfMassOffset in the projectile's physics)
+   ApplyLauncherBonus = Yes  ; Apply weapon bonus from launcher for any secondary weapon effects
+   DetonateOnGround = Yes   ; Will the projectile detonate when hitting the ground or live on (to bounce or rest on ground)?
+   DetonateOnCollide = Yes    ; Same as above, when hitting another object (See Weapon for collission settings)
+   GarrisonHitKillRequiredKindOf = <Kindof list>  ; Same as MissileAI/DumbProjectile
+   GarrisonHitKillForbiddenKindOf= <Kindof list>  ; Same as MissileAI/DumbProjectile
+   GarrisonHitKillCount = 0  ; Same as MissileAI/DumbProjectile
+   GarrisonHitKillFX = <FXList>  ; Same as MissileAI/DumbProjectile
+End
+```
+
+Notes:
+* This module's behavior depends *a lot* on the projectile's physics settings, such as mass, friction, etc. It takes some finetuning to get the exact behavior you want.
+* For basic carpet bombing, you can copy the settings from existing genpowers.
+
+
 ## ScatterShotUpdate (New)
 
 New module intended for weapon projectiles, to allow scattering in mid air and fire multiple shots to targets within range.
