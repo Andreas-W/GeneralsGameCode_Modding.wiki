@@ -225,7 +225,7 @@ New parameters:
 
 * `ApplyLauncherBonus = No` - Any extra weapon that is fired from the projectile (On death, fireweaponupdate, etc.) will inherit the shooter's weapon bonus values 
 
-## FreeFallProjectilBehavior
+## FreeFallProjectileBehavior
 New type of projectile module that mimics the behavior of Bombs dropped by genpowers.
 Projectiles will move based on physics, making it suitable for carpet bomb or strafing run aircraft weapons.
 On collision, the weapon's damage and detonation effects are applied.
