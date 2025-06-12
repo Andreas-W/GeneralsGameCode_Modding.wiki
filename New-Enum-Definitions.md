@@ -19,33 +19,33 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
 New kindofs were added. These do not serve any internal purposes beyond classification. You can use them in various combinations for Required or Forbidden kindofs in various modules:
 
-* `KINDOF_VTOL`
-* `KINDOF_LARGE_AIRCRAFT`
-* `KINDOF_MEDIUM_AIRCRAFT`
-* `KINDOF_SMALL_AIRCRAFT`
-* `KINDOF_ARTILLERY`
-* `KINDOF_HEAVY_ARTILLERY`
-* `KINDOF_ANTI_AIR`
-* `KINDOF_SCOUT`
-* `KINDOF_COMMANDO`
-* `KINDOF_HEAVY_INFANTRY`
-* `KINDOF_SUPERHEAVY_VEHICLE`
-* `KINDOF_EXTRA1`
-* `KINDOF_EXTRA2`
-* `KINDOF_EXTRA3`
-* `KINDOF_EXTRA4`
-* `KINDOF_EXTRA5`
-* `KINDOF_EXTRA6`
-* `KINDOF_EXTRA7`
-* `KINDOF_EXTRA8`
-* `KINDOF_EXTRA9`
-* `KINDOF_EXTRA10`
-* `KINDOF_EXTRA11`
-* `KINDOF_EXTRA12`
-* `KINDOF_EXTRA13`
-* `KINDOF_EXTRA14`
-* `KINDOF_EXTRA15`
-* `KINDOF_EXTRA16`
+* `VTOL`
+* `LARGE_AIRCRAFT`
+* `MEDIUM_AIRCRAFT`
+* `SMALL_AIRCRAFT`
+* `ARTILLERY`
+* `HEAVY_ARTILLERY`
+* `ANTI_AIR`
+* `SCOUT`
+* `COMMANDO`
+* `HEAVY_INFANTRY`
+* `SUPERHEAVY_VEHICLE`
+* `EXTRA1`
+* `EXTRA2`
+* `EXTRA3`
+* `EXTRA4`
+* `EXTRA5`
+* `EXTRA6`
+* `EXTRA7`
+* `EXTRA8`
+* `EXTRA9`
+* `EXTRA10`
+* `EXTRA11`
+* `EXTRA12`
+* `EXTRA13`
+* `EXTRA14`
+* `EXTRA15`
+* `EXTRA16`
 
 ## ArmorSetFlags
 Added new ArmorSetFlags:
