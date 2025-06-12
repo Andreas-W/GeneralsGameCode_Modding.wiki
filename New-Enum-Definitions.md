@@ -1,5 +1,13 @@
 # New Enum Values
 
+## Weapon Slots
+New weapon slots were added for 8 slots in total
+In addition to PRIMARY, SECONDARY, TERTIARY, you can use
+* `WEAPON_FOUR`
+* `WEAPON_FOUR`
+* `WEAPON_FOUR`
+* `WEAPON_FOUR`
+
 ## ArmorSetFlags
 Added new ArmorSetFlags:
 
