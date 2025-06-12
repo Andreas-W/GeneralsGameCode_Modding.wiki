@@ -74,6 +74,11 @@ For each new WeaponSetFlag there is a corresponding ConditionState
 * `WEAPONSET_PLAYER_UPGRADE3`
 * `WEAPONSET_PLAYER_UPGRADE4`
 
+Conditionstates that are used for VTOL aircraft (i.e. JetAIUpdate with NeedsRunway = No)
+
+* `TAKEOFF`
+* `LANDING`
+
 ## WeaponBonus types
 
 Added new WeaponBonus types for the following conditions:
