@@ -378,6 +378,7 @@ Behavior = TeleporterAIUpdate ModuleTag_123
    [entries from AIUpdate]
 End
 ```
+When a unit is recovering from a teleport, the conditionstate `TELEPORT_RECOVER` is set. Note: In most cases, the unit will also be MOVING after a teleport, so it's recommended to define both states.
 
 # Misc Improvements
 
