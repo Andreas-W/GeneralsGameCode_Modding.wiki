@@ -90,6 +90,9 @@ Conditionstates that are used for VTOL aircraft (i.e. JetAIUpdate with NeedsRunw
 * `TAKEOFF`
 * `LANDING`
 
+Conditionstate used for TeleporterAIUpdate
+* `TELEPORT_RECOVER`
+
 ## WeaponBonus types
 
 Added new WeaponBonus types for the following conditions:
