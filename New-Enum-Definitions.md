@@ -17,7 +17,14 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
 ## KindOfs
 
-New kindofs were added. These do not serve any internal purposes beyond classification. You can use them in various combinations for Required or Forbidden kindofs in various modules:
+### Functional KindOfs
+These kindofs have some hardcoded functions attached to them and should not be used for general classification.
+
+* `TELEPORTER` - Used with TeleportAIUpdate module. Required for pathfinding tweaks.
+
+### Generic KindOfs
+
+New generic kindofs were added. These do not serve any internal purposes beyond classification. You can use them in various combinations for Required or Forbidden kindofs in various modules:
 
 * `VTOL`
 * `LARGE_AIRCRAFT`
