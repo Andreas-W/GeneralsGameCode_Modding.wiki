@@ -357,7 +357,15 @@ End
 **Notes**
 - This upgrade is currently not removable, i.e. it will not work like the CostModifierUpgrade module for Tech OilRefinery. It's only suitable as a global upgrade for now
 
-## TeleporterAIUpdate (EXPERIMENTAL)
+## WeaponBonusUpdate
+
+Added Parameters:
+* `AffectsTargets` = [ALLIES/ENEMIES/NEUTRALS]  ; Allows applying a bonus to enemies
+* `AffectsAirborne` = Yes  ; allow/disallow the bonus be applied to currently airborne units
+* `TintStatusType` = [TINT_STATUS type]  ; which color tint to apply
+
+
+## TeleporterAIUpdate (New - EXPERIMENTAL)
 ** Warning: This module is experimental, i.e. it is not fully tested and might undergo revisions**
 
 AIUpdate module designed to work like a Chrono Legionnaire in RA2. I.e. The unit teleports instead of moving normally, and needs to recharge depending on the distance it teleported.
