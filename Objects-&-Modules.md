@@ -357,7 +357,27 @@ End
 **Notes**
 - This upgrade is currently not removable, i.e. it will not work like the CostModifierUpgrade module for Tech OilRefinery. It's only suitable as a global upgrade for now
 
+## TeleporterAIUpdate (EXPERIMENTAL)
+** Warning: This module is experimental, i.e. it is not fully tested and might undergo revisions**
 
+AIUpdate module designed to work like a Chrono Legionnaire in RA2. I.e. The unit teleports instead of moving normally, and needs to recharge depending on the distance it teleported.
+** Note: Currently this module is only working properly for infantry units. It currently does not work properly for vehicles and it is not certain it ever will.**
+
+Example:
+```
+Behavior = TeleporterAIUpdate ModuleTag_123
+   TeleportStartFX = [FXList entry] ; FX to play at the unit's previous position when it teleports
+   TeleportTargetFX = [FXList entry] ; FX to play at the unit's target position when it teleports
+   TeleportRecoverEndFX = [FXList entry] ; FX to play on the unit, when it has finished recovering
+   MinDistanceForTeleport = 20.0  ; distance in which the unit moves normally instead of teleporting
+   DisabledDurationPerDistance = 10.0 ; How long the unit will need to recover, linear to the distance (in MS per distance). Recommended values = 5-10. 
+   TeleportRecoverSoundAmbient = [AudioEvent entry] ; Ambient sound played on the unit while it recovers from a teleport.
+   TeleportRecoverOpacityStart = 0.1  ; Unit maximum transparency when it starts to recover.
+   TeleportRecoverOpacityEnd = 0.8  ; Unit minimum transparency when it has finished recovering.
+   TeleportRecoverTint = TELEPORT_RECOVER  ; Color tint status to apply while recovering
+   [entries from AIUpdate]
+End
+```
 
 # Misc Improvements
 
