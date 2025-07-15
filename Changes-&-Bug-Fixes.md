@@ -51,6 +51,10 @@ The gunship is now selected for the controlling player only.
 
 When a bunker buster bomb hits a garrisoned structure that is under construction (this can only really happen for tunnels), the contained units will no longer be thrown out.
 
+## Fixed USA Chemsuit Upgrade crashing when a unit starts as veteran
+
+Units with Chemsuit upgrade now correctly show the decal and when starting with veterancy. 
+
 ## Fixed Decal Shadows being applied multiple times
 
 Fixed issue for units with texture based shadows (SHADOW_DECAL, SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL) where the shadow decal is applied multiple times if the unit has multiple draw modules. Now only 1 instance of the shadow is applied.
