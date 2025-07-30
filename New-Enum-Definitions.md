@@ -17,7 +17,9 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
 ## DamageTypes
 
-### New Generic damage types (no special logic attached, can be used for any weapon)
+### Generic DamageTypes
+
+(no special logic attached, can be used for any weapon)
 
 * `SONIC`
 * `ACID`
@@ -31,7 +33,7 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 * `RAD_BEAM`
 * `TESLA`
 
-### New Special damage types
+### Functional DamageTypes
 
 * `CHRONO_GUN` - Disables units and removes them after a health treshold is reached. Uses parameters from GameData. TODO: detailed tutorial
 
