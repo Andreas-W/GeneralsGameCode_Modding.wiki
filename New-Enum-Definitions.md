@@ -15,6 +15,26 @@ For Stealth forbidden conditions, you can use "FIRING_WEAPON_FOUR", etc.
 
 For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
+## DamageTypes
+
+### New Generic damage types (no special logic attached, can be used for any weapon)
+
+* `SONIC`
+* `ACID`
+* `JET_BOMB`
+* `ANTI_TANK_GUN`
+* `ANTI_TANK_MISSILE`
+* `ANTI_AIR_GUN`
+* `ANTI_AIR_MISSILE`
+* `ARTILLERY`
+* `SEISMIC`
+* `RAD_BEAM`
+* `TESLA`
+
+### New Special damage types
+
+* `CHRONO_GUN` - Disables units and removes them after a health treshold is reached. Uses parameters from GameData. TODO: detailed tutorial
+
 ## KindOfs
 
 ### Functional KindOfs
