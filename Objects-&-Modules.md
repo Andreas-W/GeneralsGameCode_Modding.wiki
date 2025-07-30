@@ -364,6 +364,33 @@ Added Parameters:
 * `AffectsAirborne` = Yes  ; allow/disallow the bonus be applied to currently airborne units
 * `TintStatusType` = [TINT_STATUS type]  ; which color tint to apply
 
+## DelayedUpgradeBehavior (New)
+
+Applies or Removes Upgrade(s) after a set time. Initially triggered by an upgrade. This can be used to make temporary upgrades.
+
+Example:
+```
+Behavior = DelayedUpgradeBehavior ModuleTag_DelUp
+  TriggeredBy = <Upgrade entry>   ; Initial Trigger
+  ; additional generic Upgrade params (ConflictsWith, RemovesUpgrades, FXListUpgrade, RequiresAllTriggers)
+  UpgradesToTrigger = <Upgrade1, Upgrade2, ...>   ; Upgrades that will be triggered after the delay
+  UpgradesToRemove = <Upgrade1, Upgrade2, ...>    ; Upgrades that will be removed after the delay
+  TriggerAfterTime = <time in msec>    ; Time delay
+End
+```
+
+## UpgradeSpecialPower (New)
+
+Trigger an upgrade via a special power. This can be used to (e.g. in combination with DelayedUpgradeBehavior) to create a temporary upgrade with a cooldown.
+
+Example:
+```
+Behavior = UpgradeSpecialPower ModuleTag_SpecUp01
+  SpecialPowerTemplate = <SpecialPower Entry>
+  ; Other params from SpecialPower module (UpdateModuleStartsAttack, StartsPaused, InitiateSound, ScriptedSpecialPowerOnly)
+  UpgradeToGrant = <Upgrade Entry>
+End
+```
 
 ## TeleporterAIUpdate (New - EXPERIMENTAL)
 ** Warning: This module is experimental, i.e. it is not fully tested and might undergo revisions**
@@ -380,8 +407,8 @@ Behavior = TeleporterAIUpdate ModuleTag_123
    MinDistanceForTeleport = 20.0  ; distance in which the unit moves normally instead of teleporting
    DisabledDurationPerDistance = 10.0 ; How long the unit will need to recover, linear to the distance (in MS per distance). Recommended values = 5-10. 
    TeleportRecoverSoundAmbient = [AudioEvent entry] ; Ambient sound played on the unit while it recovers from a teleport.
-   TeleportRecoverOpacityStart = 0.1  ; Unit maximum transparency when it starts to recover.
-   TeleportRecoverOpacityEnd = 0.8  ; Unit minimum transparency when it has finished recovering.
+   TeleportRecoverOpacityStart = 10%  ; Unit maximum transparency when it starts to recover.
+   TeleportRecoverOpacityEnd = 80%  ; Unit minimum transparency when it has finished recovering.
    TeleportRecoverTint = TELEPORT_RECOVER  ; Color tint status to apply while recovering
    [entries from AIUpdate]
 End
