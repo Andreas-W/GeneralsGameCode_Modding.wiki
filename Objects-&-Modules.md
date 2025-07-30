@@ -417,6 +417,26 @@ End
 ```
 When a unit is recovering from a teleport, the conditionstate `TELEPORT_RECOVER` is set. Note: In most cases, the unit will also be MOVING after a teleport, so it's recommended to define both states.
 
+## ChronoDeathBehavior (New)
+Death Module for "Chrono" death. This makes the unit fade out and shrink.
+
+Example:
+```
+Behavior = ChronoDeathBehavior ModuleTag_ChronoDeath
+  DeathTypes = NONE +CHRONO  ; Death types to use
+  ; Additional DieModule params (VeterancyLevels, ExemptStatus, RequiredStatus)
+  StartFX = <FXList entry> ; FX to play at the start
+  EndFX = <FXList entry> ; FX to play at the end
+  OCL = <OCL entry> ; OCL to create at the start
+  StartScale = 1.0  ; Unit scale at the start
+  EndScale = 0.1    ; Unit scale at the end
+  StartOpacity = 25%  ; Opacity at the start
+  EndOpacity = 0%    ; Opacity at the end
+  DestructionDelay = 500   ; Duration of the sequence in ms
+End
+```
+
+
 # Misc Improvements
 
 ## ObjectExtend
