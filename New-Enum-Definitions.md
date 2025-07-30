@@ -35,6 +35,10 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 
 * `CHRONO_GUN` - Disables units and removes them after a health treshold is reached. Uses parameters from GameData. TODO: detailed tutorial
 
+## DeathTypes
+
+* `CHRONO`
+
 ## KindOfs
 
 ### Functional KindOfs
