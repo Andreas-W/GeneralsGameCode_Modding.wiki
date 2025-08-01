@@ -62,3 +62,9 @@ Fixed issue for units with texture based shadows (SHADOW_DECAL, SHADOW_ALPHA_DEC
 ## Fixed VeterancyCrateCollide module not working for regular pick up crates
 
 VeterancyCrateCollide only worked for pilots. Now it can be used for regular crates.
+
+## Fixed PoisonedBehavior not using POISON damage typer
+In order to prevent an infinite self-poisoning loop, the damage being dealt was set to DAMAGE_UNRESISTABLE.
+This is now fixed and POISON damage is applied.
+
+
