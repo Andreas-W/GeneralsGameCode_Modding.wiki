@@ -436,6 +436,15 @@ Behavior = ChronoDeathBehavior ModuleTag_ChronoDeath
 End
 ```
 
+## ResetSpecialPowerTimerWhileAliveUpdate (New)
+Update Module to reset a player global (shared synch timer) superweapon while a unit is alive, this allows super unit deploys to start the cooldown when the unit is dead
+
+Example:
+```
+  Behavior = ResetSpecialPowerTimerWhileAliveUpdate ModuleTag_x
+    SpecialPowerTemplate = Tank_SuperweaponUniqueUnit  ; a superweapon template with shared synch timer ( like genpowers)
+  End
+```
 
 # Misc Improvements
 
