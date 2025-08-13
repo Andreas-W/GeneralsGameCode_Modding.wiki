@@ -1,4 +1,5 @@
 # AudioEvent
+(SoundEffects.ini and Voice.ini)
 
 ## Stop loops early
 
