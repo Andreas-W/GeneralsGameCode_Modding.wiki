@@ -297,6 +297,62 @@ Setting `PassengerWeaponBonusList = None` will override the default value.
 
 Note: HelixContain grants GARRISONED to its passengers in vanilla ZH. This is changed to CONTAINED. To restore vanilla behaviour you will need to manually set the bonus here.
 
+## StickyBombUpdate#
+
+Added new parameters to customize the 2D anim visuals:
+
+* `Animation2DBase = <entry from Animation2D.ini>` - 2D anim for background bomb visuals (default = BombRemote)
+* `Animation2DTimed = <entry from Animation2D.ini>` 2D anim for foreground/timer visuals; This is used when the bomb object has a LifeTimeUpdate (default = BombTimed) 
+* `ShowTimer = Yes`  - Flag to disable Animation2DTimed for timed bombs - Only use base animation.
+
+## CrateCollide
+
+Added new parameters for all CrateCollide modules:
+
+* `AllowNeutralPlayer = No` - Crate can be picked up by the neutral player
+* `AllowPickAboveTerrain = No` - Crate can be picked up when it is above ground.
+
+## StickyBombCrateCollide
+
+CrateCollide module to apply sticky bombs to objects. Can be used with pickup crates or projectiles.
+
+Example:
+```
+Behavior = StickyBombCrateCollide ModuleTag_419
+   NeedsTarget = No ; Needs an intended target object (e.g. from a projectile) cannot be picked up by regular collission
+   StickyBombObject = <Object with StickyBombUpdate>  ; The object to create
+   AllowMultiCollide = No ; If used as a crate, can the effect be applied to multiple objects at once?
+   ShowInfiltrationEvent = No  ; If enabled, shows a radar event for the target player
+End
+```
+
+Example to use on a Missile or DumbProjectile to apply a sticksBomb to the target:
+```
+Behavior = StickyBombCrateCollide ModuleTag_419
+  RequiredKindOf = STRUCTURE
+  ForbiddenKindOf = VEHICLE INFANTRY
+  BuildingPickup = Yes
+  ExecuteFX = FX_SniperDroneTargetTracerPingFX
+  AllowNeutralPlayer = Yes
+  AllowPickAboveTerrain = Yes
+  NeedsTarget = Yes
+  StickyBombObject = Lazr_SniperDroneTargetTracerStickyBomb
+End
+
+; Needs separate modules for Building/Unit collissions
+Behavior = StickyBombCrateCollide ModuleTag_420
+  ;RequiredKindOf = VEHICLE INFANTRY
+  ForbiddenKindOf = STRUCTURE
+  BuildingPickup = No
+  ExecuteFX = FX_SniperDroneTargetTracerPingFX
+  AllowNeutralPlayer = Yes
+  AllowPickAboveTerrain = Yes
+  NeedsTarget = Yes
+  StickyBombObject = Lazr_SniperDroneTargetTracerStickyBomb
+End
+```
+
+
 ## RadiusDecalBehavior (New)
 
 New module to create a radius decal that follows a unit. Can be triggered via upgrade.
