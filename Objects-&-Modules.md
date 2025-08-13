@@ -436,6 +436,8 @@ Behavior = ChronoDeathBehavior ModuleTag_ChronoDeath
   EndFXStructure = <FXList entry>  ; STRUCTURE
 
   OCL = <OCL entry> ; OCL to create at the start
+  OCLDynamicGeometryScaleFactor = 0.0;  Used in combination with DynamicGeometryClientUpdate. If this is set, the created object will be scaled to the parent object's radius. The value here should be set to the model's default size (e.g. a value of 10.0 corresponds to a sphere with radius 10.0)
+
   StartScale = 1.0  ; Unit scale at the start
   EndScale = 0.1    ; Unit scale at the end
   StartOpacity = 25%  ; Opacity at the start
@@ -443,6 +445,25 @@ Behavior = ChronoDeathBehavior ModuleTag_ChronoDeath
   DestructionDelay = 500   ; Duration of the sequence in ms
 End
 ```
+
+## DynamicGeometryClientUpdate (New)
+Client module for simple animations on a drawable's opacity and scale. Can be useful for effects like EMP bubbles.
+
+Example:
+```
+ClientUpdate = DynamicGeometryClientUpdate ModuleTag_02
+  Opacity = INITIAL 0.0      ; value when object is created
+  Opacity = MIDPOINT 1.0     ; value at midpoint duration
+  Opacity = FINAL 0.0        ; value at end of duration
+  Scale = INITIAL 0.0
+  Scale = MIDPOINT 1.0
+  Scale = FINAL 0.0
+  Interpolation = SMOOTH   ; How values in between are interpolated - SMOOTH (sinus curve) or LINEAR
+  TotalDuration = 666   ; in ms
+  MidpointDuration = 200    ; in ms
+End
+```
+
 
 ## ResetSpecialPowerTimerWhileAliveUpdate (New)
 Update Module to reset a player global (shared synch timer) superweapon while a unit is alive, this allows super unit deploys to start the cooldown when the unit is dead
