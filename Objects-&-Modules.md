@@ -531,6 +531,19 @@ Example:
   End
 ```
 
+## W3DModelDraw
+
+Added a parameter to ignore animation scaling (e.g. for PreAttackDelay) for a draw module. Useful for having Looping animations (e.g. rotor blades or flags) along with a pre_attack anim in another draw module.
+
+* `IgnoreAnimationSpeedScaling = No` - Disables external anim speed scaling
+
+Example:
+```
+Draw = W3DModelDraw ModuleTag_02
+   IgnoreAnimationSpeedScaling = Yes  ; No pre_attack scaling
+   ...
+End
+```
 # Misc Improvements
 
 ## ObjectExtend
