@@ -427,6 +427,14 @@ Behavior = ChronoDeathBehavior ModuleTag_ChronoDeath
   ; Additional DieModule params (VeterancyLevels, ExemptStatus, RequiredStatus)
   StartFX = <FXList entry> ; FX to play at the start
   EndFX = <FXList entry> ; FX to play at the end
+  ; Note: The following params are meant to be used (instead of StartFX/EndFX) when used in Default/Object.ini:
+  StartFXInfantry = <FXList entry> ; played if the object is INFANTRY
+  StartFXVehicle = <FXList entry> ; VEHICLE
+  StartFXStructure = <FXList entry>  ; STRUCTURE
+  EndFXInfantry = <FXList entry> ; played if the object is INFANTRY
+  EndFXVehicle = <FXList entry> ; VEHICLE
+  EndFXStructure = <FXList entry>  ; STRUCTURE
+
   OCL = <OCL entry> ; OCL to create at the start
   StartScale = 1.0  ; Unit scale at the start
   EndScale = 0.1    ; Unit scale at the end
