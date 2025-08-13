@@ -67,4 +67,6 @@ VeterancyCrateCollide only worked for pilots. Now it can be used for regular cra
 In order to prevent an infinite self-poisoning loop, the damage being dealt was set to DAMAGE_UNRESISTABLE.
 This is now fixed and POISON damage is applied.
 
+## Fixed Transitionstates anims not working reliably on Night/Snow maps
+Fixed an issue where TransitionStates are incorrectly initialized of Night or Snow states are not explicitly defined for a Draw module. This caused Turrets or firebones sometimes not working during Transition animations. 
 
