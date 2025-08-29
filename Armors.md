@@ -14,3 +14,11 @@ ArmorExtend TruckArmorExtended TruckArmor ; creates new TruckArmorExtended which
   Armor = SMALL_ARMS 5000% ; set a new value to SMALL_ARMS
 End
 ```
+
+ArmorExtend also allows to use ArmorMult instead of armor, this will multiply the armor value inherited by the parent with this factor
+###
+```
+ArmorExtend DozerArmorExtended DozerArmor
+  ArmorMult = EXPLOSION 1%
+End
+```
