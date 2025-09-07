@@ -581,7 +581,7 @@ Like with OverlordContain, the container object needs to have one of
 
 - `W3DOverlordTankDraw`
 - `W3DOverlordTruckDraw`
-- `W3DOverlordAircraftDraw`
+- `W3DOverlordAircraftDraw`  - Note: Contary to the name, this is the default module to use (e.g for Structures) when no extra behavior is required
 
 A new parameter was added to these modules that needs to be set when used with MultiAddOnContain:
 * `HasMultiAddOns = Yes`
