@@ -415,6 +415,21 @@ End
 **Notes**
 - This upgrade is currently not removable, i.e. it will not work like the CostModifierUpgrade module for Tech OilRefinery. It's only suitable as a global upgrade for now
 
+## StealthUpgrade
+
+Added new parameters
+* `EnableStealth = Yes` - If set to No, this will disable the object's stealth instead of enabling it. Can be used for a toggleable upgrade.
+
+* `OverrideStealthForbiddenConditions = <StealthForbiddenConditionFlags>` - Override StealthForbiddenConditions in StealthUpdate for this unit.
+
+Note: if OverrideStealthForbiddenConditions is set, EnableStealth is ignored as there is no reason to use both functionalities at the same time.
+
+## BattlePlanBonusBehavior (New)
+
+New module that can be used to customize the effects of BattlePlans for individual units.
+
+TODO
+
 ## WeaponBonusUpdate
 
 Added Parameters:
