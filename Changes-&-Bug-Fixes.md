@@ -70,3 +70,5 @@ This is now fixed and POISON damage is applied.
 ## Fixed Transitionstates anims not working reliably on Night/Snow maps
 Fixed an issue where TransitionStates are incorrectly initialized of Night or Snow states are not explicitly defined for a Draw module. This caused Turrets or firebones sometimes not working during Transition animations. 
 
+## Fixed FXLists being wrongly aligned
+By default, FXList without "OrientToObject = Yes" will not have their offset aligned to the parent object. This prevents the issue of large effects like Nuke mushroom clouds to be "drifting away". The original behavior can be restored by using "OrientOffset = Yes".
