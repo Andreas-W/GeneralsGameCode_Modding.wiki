@@ -426,9 +426,65 @@ Note: if OverrideStealthForbiddenConditions is set, EnableStealth is ignored as 
 
 ## BattlePlanBonusBehavior (New)
 
-New module that can be used to customize the effects of BattlePlans for individual units.
+New module that can be used to customize the effects of BattlePlans for individual units. This module needs to go to the unit that receives the battle plan bonus effects, not the StrategyCenter.
 
-TODO
+Parameters:
+```
+Behavior = BattlePlanBonusBehavior ModuleTag_BPB
+  ; Generic Upgrade parameters:  
+  TriggeredBy = <Upgrade entry>
+  ; ---
+  StartsActive = No  ; Active immediately or requires upgrade?
+  OverrideGlobalBonus = No  ; Enable to skip default BattlePlan bonus effects (i.e. values from BattlePlanUpdate, or WeaponBonus effects) for this unit
+  ShouldParalyzeOnPlanChange = Yes  ; Should this unit be paralyzed/disabled while switching battle plans?
+  ; -- Bonus entries -- Valid <BATTLE_PLAN_NAME> are BOMBARDMENT, SEARCH_AND_DESTROY and HOLD_THE_LINE
+  WeaponSet = <BATTLE_PLAN_NAME> <WEAPON_SET_FLAG>  ; Set this weaponset flag while this battleplan is active
+  ArmorSet = <BATTLE_PLAN_NAME> <WEAPON_SET_FLAG>  ; Set this armorset flag while this battleplan is active
+  WeaponBonus = <BATTLE_PLAN_NAME> <WEAPON_BONUS_NAME>  ; Grant this weaponbonus while this battleplan is active
+  ArmorDamageScalar = <BATTLE_PLAN_NAME> 1.0   ; Set damage reduction while this battleplan is active
+  SightRangeScalar = <BATTLE_PLAN_NAME> 1.0  ; Set a sight range bonus while this battleplan is active
+  StatusToSet = <BATTLE_PLAN_NAME> <STATUS_TYPE>   ; Set this status when enabling this battle plan. Clear it on battle plan removal
+  StatusToClear = <BATTLE_PLAN_NAME> <STATUS_TYPE>  ; Clear this status when enabling this battle plan. Set it on battle plan removal
+End
+```
+
+### Examples
+
+**Example 1 - Give extra effects to Battle plans**
+```
+Behavior = BattlePlanBonusBehavior ModuleTag_BP1
+  TriggeredBy = Upgrade_BattlePlanBonusExample
+  OverrideGlobalBonus = No
+  ShouldParalyzeOnPlanChange = Yes
+  WeaponSet = BOMBARDMENT PLAYER_UPGRADE
+  WeaponBonus = SEARCH_AND_DESTROY FRENZY_THREE
+  StatusToClear = HOLD_THE_LINE CAN_STEALTH
+  ArmorDamageScalar = HOLD_THE_LINE 0.9
+End
+```
+This unit gains the regular battlePlan bonus effects with additional effects:
+- With BOMBARDMENT we switch to the upgraded WeaponSet
+- With SEARCH_AND_DESTROY we gain an extra weapon bonus
+- With HoldTheLine we gain additional damage reduction, but lose the ability to stealth.
+
+**Example 2 - Allow units to gain battle plans**
+
+```
+Behavior = BattlePlanBonusBehavior ModuleTag_BP0
+  StartsActive = Yes
+  OverrideGlobalBonus = Yes
+  ConflictsWith = Upgrade_GrantBattlePlans
+  ShouldParalyzeOnPlanChange = No
+End
+  
+Behavior = BattlePlanBonusBehavior ModuleTag_BP1
+  TriggeredBy = Upgrade_GrantBattlePlans
+  OverrideGlobalBonus = No
+  ShouldParalyzeOnPlanChange = Yes
+End
+```
+This adds no additional effects, but makes the unit skip default BattlePlan effects (and paralyze) initially, and applies them only after the upgrade.
+Note: For this to work, the unit needs to be inlcuded in the BattlePlan's valid KindOfs, even though the intention is to not give them the battlePlan effects by default.
 
 ## WeaponBonusUpdate
 
