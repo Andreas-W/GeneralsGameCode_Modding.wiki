@@ -2,7 +2,7 @@
 *This refers to FXList definitions in FXList.ini* 
 
 ## ParticleSystem entries
-*This refers to ParticleSystem entries inside an FXList in FXList.ini*
+*This refers to ParticleSystem entries within an FXList definition in FXList.ini*
 
 ### Added Alignment Parameters
 
