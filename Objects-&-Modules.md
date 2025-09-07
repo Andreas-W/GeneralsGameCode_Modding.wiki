@@ -544,6 +544,55 @@ Draw = W3DModelDraw ModuleTag_02
    ...
 End
 ```
+
+## MultiAddOnContain (New)
+
+New contain module to replicate MARV turret functionality from Kane's Wrath:
+The object (Can be used on a structure or vehicle) has a container for multiple infantry units.
+Each contained infantry, will spawn a portable structure on the unit, that will move and attack along with it.
+Each type of infantry has it's own portable structure defined. Only units defined in the list can enter.
+There is no limit on how many addOns can be defined.
+
+Example:
+
+```
+Behavior = MultiAddOnContain ModuleTag_123
+  ; Params from TransportContain:  
+  Slots = 4
+  EnterSound = GarrisonEnter
+  ExitSound = GarrisonExit
+  ImmuneToClearBuildingAttacks = Yes
+  DamagePercentToUnits = 100%
+  IsEnclosingContainer = No
+  ; New Params
+  PayloadTemplateName = <Name of Infantry object to be contained by default> ; can have multiple PayloadTemplateName entries
+  AddOnBoneName = STATION  ;Name of bone to place the addOns (uses numbering from 00-99 for available slots)
+  AddOnEntry = <Name of contained Infantry object 1> <Name of Portable Structure object 1>
+  AddOnEntry = <Name of contained Infantry object 2> <Name of Portable Structure object 2>
+  AddOnEntry = <Name of contained Infantry object 3> <Name of Portable Structure object 3>
+  ...
+  EmptySlotSubObjectName = COVER_EMPTY   ;Name of any subobject (numbered) that should be visible when a slot is empty
+  OccupiedSlotSubObjectName = COVER_OCCUPIED   ;Name of any subobject (numbered) that should be visible when a slot is filled (hide this in art code by default)
+End
+```
+### Container Draw Module Requirements
+
+Like with OverlordContain, the container object needs to have one of
+
+- `W3DOverlordTankDraw`
+- `W3DOverlordTruckDraw`
+- `W3DOverlordAircraftDraw`
+
+A new parameter was added to these modules that needs to be set when used with MultiAddOnContain:
+* `HasMultiAddOns = Yes`
+
+### AddOn Draw Module Requirements
+
+Like with Overlord addOns, the contained portable structure object needs to have `W3DDependencyModelDraw`
+
+`AttachToBoneInContainer` should now be set to the same numbered bone used for `AddOnBoneName` in MultiAddonContain. E.g. "STATION" if using STATION01-XX
+
+
 # Misc Improvements
 
 ## ObjectExtend
