@@ -51,3 +51,9 @@ Note: This is can be used for continous laser weapons along with the new fade in
 ### Detonation FX and OCL
 
 * `ProjectileDetonationFX` and `ProjectileDetonationOCL` are now supported for lasers. FX and OCL will be created at the target location.
+
+### Laser Target Height Offsets
+Laser weapons are hardcoded to hit with an offset of 10.0 above the target unit's height. This can now be configured
+
+*`LaserGroundUnitTargetHeight = 10.0` - Lasers will hit this high above a ground target unit's origin.
+*`LaserGroundTargetHeight = 0.0` - Lasers will hit this high above the ground when attacking the ground (e.g. force fire).
