@@ -120,14 +120,15 @@ End
 
 # New SpecialPower "Kodiak"
 based on spectre gunship, A unit with multiple turrets and a weapon it has itself are fired in the target area
-* MainTurrets: Follow manual targetting (spectre)
-* SideTurrets: Auto-Acquire targets (cheap first)
-* AATurrets: Auto-Acquire targets
-* MainWeapon: Weapon with clip size that is fired when ready. Has it's own scatter pattern and option to lock on to targets within a radius of scatter impact. Scatter Pattern is in KodiakUpdate, the weapon itself should not have a scatter radius. The Kodiak update will try to fire the weapon when ready going through scatter targets in same order. Use a clipsize. If clipreloadtime is smaller than OrbitTime, the weapon is fired again.
+* **MainTurrets**: Follow manual targetting (spectre)
+* **SideTurrets**: Auto-Acquire targets (cheap first)
+* **AATurrets**: Auto-Acquire targets
+* **MainWeapon**: Primary Weapon of the gunship itself that is fired when ready. Has it's own scatter pattern and option to lock on to targets within a radius of scatter impact. Scatter Pattern is in KodiakUpdate, the weapon itself should not have a scatter radius or scatter targets. The Kodiak update will try to fire the weapon when ready going through scatter targets in same order. Use a clipsize. If clipreloadtime is smaller than OrbitTime, the weapon is fired again.
 
-All turrets must be contained objects
-```
+All turrets must be contained objects, this allows individual attack orders. 
+
 Example Code in the gunship unit:
+```
  Behavior = SpecialAbility ModuleTag_32
     SpecialPowerTemplate = ZSupW_SuperweaponKodiakGunship
     UpdateModuleStartsAttack = Yes
