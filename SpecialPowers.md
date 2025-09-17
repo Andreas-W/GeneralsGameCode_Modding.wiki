@@ -117,3 +117,94 @@ End
 * SUPERWEAPONREADY_OWN_CHRONOSPHERE
 * SUPERWEAPONREADY_ALLY_CHRONOSPHERE
 * SUPERWEAPONREADY_ENEMY_CHRONOSPHERE
+
+# New SpecialPower "Kodiak"
+based on spectre gunship, A unit with multiple turrets and a weapon it has itself are fired in the target area
+* MainTurrets: Follow manual targetting (spectre)
+* SideTurrets: Auto-Acquire targets (cheap first)
+* AATurrets: Auto-Acquire targets
+* MainWeapon: Weapon with clip size that is fired when ready. Has it's own scatter pattern and option to lock on to targets within a radius of scatter impact. Scatter Pattern is in KodiakUpdate, the weapon itself should not have a scatter radius. The Kodiak update will try to fire the weapon when ready going through scatter targets in same order. Use a clipsize. If clipreloadtime is smaller than OrbitTime, the weapon is fired again.
+
+All turrets must be contained objects
+```
+Example Code in the gunship unit:
+ Behavior = SpecialAbility ModuleTag_32
+    SpecialPowerTemplate = ZSupW_SuperweaponKodiakGunship
+    UpdateModuleStartsAttack = Yes
+  End
+  Behavior = KodiakUpdate ModuleTag_10
+    SpecialPowerTemplate = ZSupW_SuperweaponKodiakGunship
+    OrbitTime = 30000 ; total time in attack mode.
+    TurretRecenterTimeBeforeExit = 3000 ; Time before finishing where turrets stop and recenter
+    InitialAttackDelay = 1500 ; when entering target area time until attacks start, leaves time for animations
+    ; Effective Attacking time = OrbitTime - TurretRecenterTimeBeforeExit - InitialAttackDelay
+    ; during TurretRecenterTimeBeforeExit and InitialAttackDelay DOOR_1_CLOSING and DOOR_1_OPENING animations are played
+    ; Locomotorset change happens at reaching the target and end of OrbitTime (NORMAL to PANIC like spectre) 
+    TargetingReticleRadius = 25 ; Like spectre
+    GunshipOrbitRadius = 400 ;radius from target point at where to go in attack mode
+    MainTurrets = 2 ; how many turrets are main, should have at least one, must be first x contained objects
+    SideTurrets = 2 ; how many turrets are side, must be contained after mainTurrets
+    AATurrets = 2 ; how many turrets are aa, must be contained after sideTurrets
+    MainTargetingRate = 200     ; how often target for main turrets can change
+    AttackAreaRadius = 250.0 ; Attack area around target like spectre
+    SideTargetingRate = 150     ; how often target for side turrets can change
+    SideAttackAreaRadius = 250.0 ; which radius side turrets can shoot at, calculated from current gunship pos
+    AATargetingRate = 200     ; how often target for aa turrets can change
+    AAAttackAreaRadius = 325.0 ; which radius aa turrets can shoot at air targets, calculated from current gunship pos
+    MissileLockRadius = 50.0 ; when firing main weapon units within this radius can be locked at
+    MissileScatterRadius = 250.0 ; area scalar for ScatterTargets
+    ScatterTarget = X: 0.000 Y: 0.133 ; add as many scatter targets as clipsize
+    ScatterTarget = X: 0.133 Y:-0.200 ; if less then clipsize they will be repeated
+    ScatterTarget = X:-0.067 Y: 0.667 ; if no targets at all, shoot at gunship location
+    ScatterTarget = X: 0.300 Y: 0.300
+    ScatterTarget = X: 0.767 Y: 0.000
+    ScatterTarget = X: 0.500 Y:-0.567
+    ScatterTarget = X:-0.333 Y:-0.800
+    ScatterTarget = X:-0.600 Y:-0.1333
+    ScatterTarget = X:-0.567 Y: 0.433
+    ScatterTarget = X: 0.000 Y: 0.133
+    ScatterTarget = X: 0.133 Y:-0.200
+    ScatterTarget = X:-0.067 Y: 0.667
+    ScatterTarget = X: 0.300 Y: 0.300
+    ScatterTarget = X: 0.767 Y: 0.000
+    ScatterTarget = X: 0.500 Y:-0.567
+    ScatterTarget = X:-0.333 Y:-0.800
+    ; Decals Like spectre
+    AttackAreaDecal 
+      Texture = SCCSpecTarg
+      Style = SHADOW_ALPHA_DECAL
+      OpacityMin = 25%
+      OpacityMax = 50%
+      OpacityThrobTime = 1500
+      Color = R:127 G:177 B:222 A:255
+      OnlyVisibleToOwningPlayer = Yes
+    End
+    TargetingReticleDecal
+      Texture = SCCSpecRet
+      Style = SHADOW_ALPHA_DECAL
+      OpacityMin = 50%
+      OpacityMax = 100%
+      OpacityThrobTime = 300
+      Color = R:127 G:177 B:222 A:255
+      OnlyVisibleToOwningPlayer = Yes
+    End
+  End
+```
+Coresponding CommandCenter Code:
+```
+  Behavior = SpecialAbility ModuleTag_496
+    SpecialPowerTemplate = ZSupW_SuperweaponKodiakGunship
+    UpdateModuleStartsAttack = Yes
+  End
+  Behavior = KodiakDeploymentUpdate ModuleKodiak_1 ; Parameters like spectre, just different module name
+    SpecialPowerTemplate = ZSupW_SuperweaponKodiakGunship
+    RequiredScience = SupW_SCIENCE_KodiakGunship
+    GunshipTemplateName = SupW_AmericaJetKodiak
+    AttackAreaRadius = 250
+    CreateLocation = CREATE_AT_EDGE_NEAR_SOURCE
+  ; other choices are: *NEAR_SOURCE *FARTHEST_FROM_SOURCE *NEAR_TARGET
+  End
+```
+
+
+
