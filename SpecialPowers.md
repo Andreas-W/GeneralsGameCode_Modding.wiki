@@ -119,7 +119,7 @@ End
 * SUPERWEAPONREADY_ENEMY_CHRONOSPHERE
 
 # New SpecialPower "Kodiak"
-based on spectre gunship, A unit with multiple turrets and a weapon it has itself are fired in the target area
+based on spectre gunship, A unit with multiple turrets and a primary weapon are fired in the target area
 * **MainTurrets**: Follow manual targetting (spectre)
 * **SideTurrets**: Auto-Acquire targets (cheap first)
 * **AATurrets**: Auto-Acquire targets
