@@ -56,4 +56,5 @@ Note: This is can be used for continous laser weapons along with the new fade in
 Laser weapons are hardcoded to hit with an offset of 10.0 above the target unit's height. This can now be configured
 
 *`LaserGroundUnitTargetHeight = 10.0` - Lasers will hit this high above a ground target unit's origin.
+
 *`LaserGroundTargetHeight = 0.0` - Lasers will hit this high above the ground when attacking the ground (e.g. force fire).
