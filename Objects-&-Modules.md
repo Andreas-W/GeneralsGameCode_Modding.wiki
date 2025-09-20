@@ -654,7 +654,7 @@ Behavior = EnergyShieldBehavior ModuleTag_ES2
     ShowHealthBarWhenUnselected = No ; Show shield health bar when the unit is not selected or mousover
     ShieldModelCondition = <ConditionStateName>  ; Optional: Conditionstate to set when shield is active
     ShieldSubObjectName = <SubObjName> ; Optional: Model subobject to show when the shield is active
-    ShieldHitModelCondition = USER_2  ; Optional: Conditionstate to set when shield was hit
+    ShieldHitModelCondition = <ConditionStateName> ; Optional: Conditionstate to set when shield was hit
     ShieldHitSubObjectName = <SubObjName> ; Optional: Model subobject to show when the shield was hit
     ShieldHitConditionDuration = 500  ; Optional: How long to show conditionstate when shield was hit
     ShieldDownFX = <FXList> ; Optional: FX to play when shield is depleted
@@ -663,6 +663,27 @@ End
 ```
 
 ** Note: for the shield health bar to work, the KindOf "SHOW_PROGRESS_BAR" is required on the object** 
+
+** Note2: When using both ShieldHitModelCondition and ShieldModelCondition parameters: When the shield is hit, both conditionstates are active at the same time. So a setup like this is required:
+
+```
+Draw = W3DModelDraw ModuleTag_ES0
+  ; Inactive Shield
+  DefaultConditionState
+    Model = None
+  End
+		
+  ; Active Energy Shield
+  ConditionState = USER_1
+    Model = ShieldActive
+  End
+	
+  ; Energy Shield Hit
+  ConditionState = USER_1 USER_2
+    Model = ShieldHit
+  End
+End
+```
 
 
 ## MultiAddOnContain (New)
