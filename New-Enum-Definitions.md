@@ -50,6 +50,7 @@ These kindofs have some hardcoded functions attached to them and should not be u
 * `ENABLE_INFANTRY_LIGHTING` - Enables infantry ambient lighting for non-infantry
 * `DISABLE_INFANTRY_LIGHTING` - Disables infantry ambient lighting for infantry
 * `TELEPORTER` - Used with TeleportAIUpdate module. Required for pathfinding tweaks.
+* `SHOW_PROGRESS_BAR` - Allows the object to show progress bar above healthbar (used for EnergyShields)
 
 ### Generic KindOfs
 
