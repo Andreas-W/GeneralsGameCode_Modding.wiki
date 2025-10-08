@@ -271,7 +271,11 @@ Parameters:
 * `PreferSimilarTargets` = <bool> - (default = No; Choose air or ground targets similar to the main target object. I.e. if we attack an air unit, all targets will be picked from air units first)
 * `PreferNearestTargets` = <bool> - (default = No; Prefer targets closest to the original target; Otherwise choose randomly)
 * `NoTargetsScatterRadius` = <decimal> - (default = 0; If not targets were found/picked, use this random scatter radius to attack the ground)
+* `NoTargetsScatterMinRadius` = <decimal> - (default = 0; Minimum scatter radius when no target is found)
+* `NoTargetsScatterMaxAngle` = <decimal> - (default = 0; Acceptable aim delta angle for scatter targets)
 * `AttackGroundWhenNoTargets` = <bool> - (default = yes; If Yes, when we run out of targets, fire randomly at the ground; If No, do not fire.)
+* `AvoidOriginalTargetObject` = <bool> - (default = no; If Yes, we never try to hit the original target of the attack)
+* `AvoidPreviousTargetWhenChain` = <bool> - (default = no; When the attack was fired from another ScatterShot module, avoid that modules original target)
 * `TriggerDistanceToTarget` = <real> - (default = 0; How close the projectile needs to be to the target to trigger the scatter shot.)
 * `TriggerLifetime` = <integer> - (default = 0; How long after the projectile was created to trigger the scatter shot. 0 = no limit.)
 * `TriggerOnImpact` = <bool> - (default = No; Trigger scatter shot on projectile impact.)
@@ -326,6 +330,7 @@ Behavior = StickyBombCrateCollide ModuleTag_419
    StickyBombObject = <Object with StickyBombUpdate>  ; The object to create
    AllowMultiCollide = No ; If used as a crate, can the effect be applied to multiple objects at once?
    ShowInfiltrationEvent = No  ; If enabled, shows a radar event for the target player
+   ChanceToTriggerPercent = 100%; Chance to create the StickyBombObject.
 End
 ```
 
@@ -354,6 +359,11 @@ Behavior = StickyBombCrateCollide ModuleTag_420
   StickyBombObject = Lazr_SniperDroneTargetTracerStickyBomb
 End
 ```
+
+## LifeTimeUpdate
+
+Add new parameter:
+*`ShowProgressBar = No` Enables progress bar above unit health to visualize lifetime. Requires SHOW_PROGRESS_BAR KindOf.
 
 
 ## RadiusDecalBehavior (New)
@@ -524,6 +534,11 @@ Behavior = UpgradeSpecialPower ModuleTag_SpecUp01
 End
 ```
 
+## OCLSpecialPower
+
+Added new parameter:
+*`SelectCreatedObject = No` The (first) created object will be automatically selected by the player
+
 ## TeleporterAIUpdate (New - EXPERIMENTAL)
 ** Warning: This module is experimental, i.e. it is not fully tested and might undergo revisions**
 
@@ -607,17 +622,14 @@ Example:
 
 ## W3DModelDraw
 
-Added a parameter to ignore animation scaling (e.g. for PreAttackDelay) for a draw module. Useful for having Looping animations (e.g. rotor blades or flags) along with a pre_attack anim in another draw module.
+Added parameters (To the main Draw module block, not the individual ConditionStates):
 
-* `IgnoreAnimationSpeedScaling = No` - Disables external anim speed scaling
+* `IgnoreAnimationSpeedScaling = No` - ignore animation scaling (e.g. for PreAttackDelay) for a draw module. Useful for having Looping animations (e.g. rotor blades or flags) along with a pre_attack anim in another draw module.
 
-Example:
-```
-Draw = W3DModelDraw ModuleTag_02
-   IgnoreAnimationSpeedScaling = Yes  ; No pre_attack scaling
-   ...
-End
-```
+* `IgnoreRotation = No` - This model will always stay aligned to the world (i.e. Z up), ignoring rotation via movement. Do not use this on modules with Firebones or Turrets.
+
+* `OnlyVisibleToOwningPlayer = No` - This model will only be visible to the owning player. Do not use it on modules with Firebones or Turrets.
+
 ## Energy Shields
 Added a Body and Behavior module for rechargable energy shields. This adds another health bar on top and absorbs damage until it's depleted.
 
