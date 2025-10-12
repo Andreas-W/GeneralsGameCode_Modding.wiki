@@ -26,7 +26,7 @@ Notes:
 [You can find a list of TintStatus types here.](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#tintstatus-types)
 
 ## Viewport fixes
-`ViewportHeightScale = 1.0 ; no reduced viewport with non collapsed UI (0.8 in vanilla)`
+`ViewportHeightScale = 1.0 ; no reduced viewport with non collapsed UI (0.8 in vanilla)`  
 This removes the black bar behind the bottom command bar.
 
 ## ChronoGun parameters
