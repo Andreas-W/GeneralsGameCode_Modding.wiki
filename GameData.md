@@ -25,6 +25,10 @@ Notes:
 
 [You can find a list of TintStatus types here.](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#tintstatus-types)
 
+## Viewport fixes
+`ViewportHeightScale = 1.0 ; no reduced viewport with non collapsed UI (0.8 in vanilla)`
+This removes the black bar behind the bottom command bar.
+
 ## ChronoGun parameters
 These parameters configure behavior of CHRONO_GUN damage type, designed to replicate RA2 Chrono Legionnaire logic.
 
@@ -54,3 +58,4 @@ This means the listed death types will be excluded from any Death module that us
 The following new entries in MiscAudio.ini are available
 
 *`ChronoDisabledSoundAmbient = <AudioEvent>` - (looping) audio to play when an object is being removed/disabled by a CHRONO_GUN
+
