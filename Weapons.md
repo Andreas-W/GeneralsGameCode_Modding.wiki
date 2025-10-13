@@ -15,6 +15,8 @@ Added new weapon parameters to tweak ScatterTargets
 
 * `ScatterTargetResetTime = 0` (Duration in msec; Scatter targets will be reset after the unit is not firing for this amount of time)
 
+* `ScatterTargetResetRecenter = No` - When scatter targets are reset, with only a portion of the clip remaining, chose targets in the center of the list of ScatterTargets. This is recommended for "sweeping" targets that form a line in both sides of the main target.
+
 These features can be used to e.g. fire a laser in a line, or create strafing runs for aircraft, by using a linear pattern with ScatterTargetAligned=Yes and ScatterTargetRandomOrder=No
 
 ** Examples: **
