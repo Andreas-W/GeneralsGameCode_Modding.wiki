@@ -290,6 +290,18 @@ Parameters:
 - When the original weapon targets an object, that original target will always be picked to fire a scatter weapon at.
 - This module can be used on non-projectile objects as well (using lifetime or instant triggers), e.g. to create an object that fires at multiple units in range simultaneously
 
+**Examples:**
+```
+  Behavior = ScatterShotUpdate ModuleTag_Scatter
+    Weapon = TomahawkMissileScatterWeapon    ; simple guided rocket weapon
+    NumShots = 5
+    TargetSearchRadius = 120.0    ; Pick targets in 120 range
+    NoTargetsScatterRadius = 60.0   ; If no targets, scatter randomly in 60 radius
+    MaxShotsPerTarget = 1       ; Fire at each targets once. If we have more than 5 targets, hit the ground randomly
+    TriggerDistanceToTarget = 150.0   ; Trigger at this distance to target
+  End
+```
+
 ## Contain Modules
 
 Added new features for all contain modules. WeaponBonus types that are passed to passengers can now be configured.
