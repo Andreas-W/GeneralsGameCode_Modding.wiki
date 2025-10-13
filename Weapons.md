@@ -19,18 +19,6 @@ Added new weapon parameters to tweak ScatterTargets
 
 These features can be used to e.g. fire a laser in a line, or create strafing runs for aircraft, by using a linear pattern with ScatterTargetAligned=Yes and ScatterTargetRandomOrder=No
 
-** Examples: **
-```
-  Behavior = ScatterShotUpdate ModuleTag_Scatter
-    Weapon = TomahawkMissileScatterWeapon    ; simple guided rocket weapon
-    NumShots = 5
-    TargetSearchRadius = 120.0    ; Pick targets in 120 range
-    NoTargetsScatterRadius = 60.0   ; If no targets, scatter randomly in 60 radius
-    MaxShotsPerTarget = 1       ; Fire at each targets once. If we have more than 5 targets, hit the ground randomly
-    TriggerDistanceToTarget = 150.0   ; Trigger at this distance to target
-  End
-```
-
 ## Pre Attack FX
 Added new weapon parameters to define FXList that is played on PreAttack
 
