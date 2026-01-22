@@ -184,8 +184,11 @@ End
 
 ## ExperienceScalarUpgrade
 
-Added parameter to make module active by default (useful for negativ scalars):
-* `StartsActive = False`
+~~Added parameter to make module active by default (useful for negativ scalars):~~
+* ~~`StartsActive = False`~~
+
+Update: removed this, because it didn't work. You will need to grant a dummy upgrade instead.
+
 
 Added new parameter to modify XP value of a unit (i.e. XP that is gained for the enemy when the unit is killed)
 * `AddXPValueScalar = 0.0` - Additive modifier for XP value scalar. I.e.: XPValueNew = XPValueOld * (1.0 + AddXPValueScalar).
