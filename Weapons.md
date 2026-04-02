@@ -48,3 +48,22 @@ Laser weapons are hardcoded to hit with an offset of 10.0 above the target unit'
 * `LaserGroundUnitTargetHeight = 10.0` - Lasers will hit this high above a ground target unit's origin.
 
 * `LaserGroundTargetHeight = 0.0` - Lasers will hit this high above the ground when attacking the ground (e.g. force fire).
+
+
+# WeaponExtend
+
+Added support to create WeaponExtend definitions, which will inherit all parameters from the parent Weapon.
+All parameters from Weapons can be used to override values from the parent weapon. It is possible to extend an extended weapon.
+
+- `WeaponExtend <ExtendedWeapon> <ParentWeapon>`
+
+Example
+
+```
+WeaponExtend Chem_HindRocketPodWeapon HindRocketPodWeapon
+  ProjectileDetonationOCL = Chem_OCL_PoisonFieldSmall
+End
+```
+This defines a new weapon Chem_HindRocketPodWeapon, using all parameters from HindRocketPodWeapon, overriding or adding the ProjectileDetonationOCL param
+
+Note: The extended weapon needs to be defined below the parent weapon in the ini file. (or alphabetically in a later order if defined in a different ini file)
