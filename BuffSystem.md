@@ -2,6 +2,11 @@
 
 Added a new system to apply and track Buffs and Debuffs. A new INI file can be added (BuffTemplate.ini) to define templates that can be used in various modules.
 
+## Buff Application
+
+- via module: See BuffUpdate
+- via weapon: TODO
+
 # BuffTemplate.ini
 
 ## BuffTemplate definition
