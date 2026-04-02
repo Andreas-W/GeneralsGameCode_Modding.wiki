@@ -1,5 +1,8 @@
 # Object Improvements
 
+## Upgrade Cameos
+Added support for UpgradeCameo6-9 slots. These need to be defined in the controlbar .wnd files to work.
+
 ## WeaponSet
 Added new parameter to an object's WeaponSet definition
 * `WeaponReloadSharedAcrossSets = No` - If a unit switched between weaponset, it's reload time and ammo count (in percent) will be kept. For instance Migs will not reload in air when they get BlackNapalm. 
