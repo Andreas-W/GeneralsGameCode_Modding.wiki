@@ -843,6 +843,21 @@ Added modules to support a simplified mobile aircraft carrier.
 ```
 TODO: In-depth description
 
+## BuffUpdate
+
+Works similar to WeaponBonusUpdate (Frenzy module) to apply buffs to objects in an area
+
+- RequiredAffectKindOf = <List of KindOfs>
+- RequiresAllKindOfs = Yes/No   ; Require all listed KindOfs, or just one of them
+- ForbiddenAffectKindOf = <List of KindOfs>
+- AffectsTargets = <combination of ALLIES | ENEMIES | NEUTRALS>
+- AffectAirborne = Yes/No
+- BuffDuration = duration in msec  ; how long to apply the buff
+- BuffDelay = duration in msec  ; how often to apply the buff
+- BuffRange = 0.0  ; area radius
+- BuffTemplateName = <BuffTemplate.ini entry>  ; the template to apply
+
+
 # Misc Improvements
 
 ## ObjectExtend
