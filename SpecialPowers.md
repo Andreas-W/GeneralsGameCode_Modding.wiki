@@ -24,6 +24,12 @@ Used to set how a new SpecialPower behaves, new enums will be like "SPECIAL_NEUT
 `EvaReadyEnemy = <Name of eva event>`  
 These allow to specify eva events for a special power. When not set, vanilla special power still have their hardcoded events. 
 
+`Cost = 0`  
+Optional credits cost to activate the special power. When set (> 0), the player must have enough money, and the cost is deducted when the power is fired. The command button is disabled/greyed out when the player cannot afford it, and the cost is shown in the button tooltip. Default = 0 (free).
+
+`NeedsTargetDesignator = No`  
+When Yes, this special power can only be fired while a valid target designator is active for the player (see the [SpecialPowerDesignatorUpdate](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#specialpowerdesignatorupdate-new) module). Used to gate a superweapon behind a "designate target" unit/ability. Default = No.
+
 ### Code Example: 
 ```
 SpecialPower SupW_SpecialPowerChronoSphere

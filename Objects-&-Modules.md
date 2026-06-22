@@ -236,6 +236,9 @@ New parameters:
 
 * `ApplyLauncherBonus = No` - Any extra weapon that is fired from the projectile (On death, fireweaponupdate, etc.) will inherit the shooter's weapon bonus values 
 
+* `DynamicHeightMinScale = 1.0` - (Scales the projectile's arc height based on the distance to the target. At maximum weapon range the full arc height is used; the closer the target, the more the height is scaled down towards this value. `1.0` = no scaling (default). Useful so short-range shots don't arc as high, e.g. for torpedoes/arcing guns.)
+* `DynamicHeightMinRange = 1.0` - (The target distance at/below which `DynamicHeightMinScale` is fully reached. The height scale interpolates between this range and the weapon's max range.)
+
 ## FreeFallProjectileBehavior
 New type of projectile module that mimics the behavior of Bombs dropped by genpowers.
 Projectiles will move based on physics, making it suitable for carpet bomb or strafing run aircraft weapons.
@@ -430,6 +433,10 @@ Behavior = RadiusDecalBehavior ModuleTag_decal1
 ```
 Note: This module reacts to the upgrade being removed (by a different upgrade). This means you can make the decal toggle on/off.
 
+Added parameters:
+* `DecalRadius = 0.0` - (Overrides the decal radius separately from the `Radius` field; if 0, `Radius` is used.)
+* `WorksWhileContained = No` - (If Yes, the decal stays visible/active while the object is contained inside a transport or structure.)
+
 ## ParkingPlaceBehavior
 
 Added new features and parameters to ParkingPlaceBehavior (Airfield)
@@ -545,6 +552,7 @@ Added Parameters:
 * `AffectsTargets` = [ALLIES/ENEMIES/NEUTRALS]  ; Allows applying a bonus to enemies
 * `AffectsAirborne` = Yes  ; allow/disallow the bonus be applied to currently airborne units
 * `TintStatusType` = [TINT_STATUS type]  ; which color tint to apply
+* `BonusConditionType` = [WeaponBonus type]  ; The WeaponBonus condition flag that is granted to affected units (default = the module's own bonus). Lets you pick which WeaponBonus the module applies.
 
 ## DelayedUpgradeBehavior (New)
 
@@ -578,6 +586,14 @@ End
 
 Added new parameter:
 *`SelectCreatedObject = No` The (first) created object will be automatically selected by the player
+
+* `MinDistToSimilarRadius = 0.0` - (If > 0, the special power cannot be targeted within this radius of another object created by the same OCL special power. Useful to prevent stacking multiple deployments on top of each other. Default = 0 = no limit)
+
+## OCLUpdate
+
+Added parameters for directional payload delivery (e.g. for OCLs that spawn a delivery aircraft, to make it approach from a consistent direction):
+* `DirectionalDelivery = No` - (If Yes, the delivered payload/aircraft is aligned to the source object's direction instead of a fixed/default direction.)
+* `DirectionalDeliveryFurthestEdge = No` - (If Yes, always pick the map edge furthest along the delivery angle as the spawn/approach point.)
 
 ## TeleporterAIUpdate (New - EXPERIMENTAL)
 ** Warning: This module is experimental, i.e. it is not fully tested and might undergo revisions**
@@ -857,6 +873,249 @@ Works similar to WeaponBonusUpdate (Frenzy module) to apply buffs to objects in 
 - `BuffRange = 0.0  ; area radius`
 - `BuffTemplateName = <BuffTemplate.ini entry>  ; the template to apply`
 
+
+# Naval / Water Modules
+
+## PhysicsBehavior
+
+Added parameters to support objects floating/impacting on water (used together with the ship death behavior and water effects).
+
+* `DoWaterPhysics = No` - (If Yes, the object reacts to the water surface, e.g. floating and slowing down in water instead of falling through. Default = No)
+* `WaterExtraFriction = 0.0` - (Additional friction applied while the object is in/on water. Default = 0.0)
+* `WaterImpactFX = <FXList>` - (FXList played once when the object first impacts the water surface. Default = None)
+
+## ShipSlowDeathBehavior (New)
+
+A death behavior for ships and other large naval objects. It plays a multi-stage sinking sequence: an initial delay, an optional toppling motion, and finally sinking below the water surface, each with their own FX/OCL and model condition states.
+
+The module has a lot of parameters, grouped by stage below. All durations are in milliseconds, all angles in degrees.
+
+```
+Behavior = ShipSlowDeathBehavior ModuleTag_ShipDeath
+  ; --- common DieModule params (DeathTypes, VeterancyLevels, ExemptStatus, ...) ---
+
+  ; --- Initial delay before the death sequence starts ---
+  InitialDelay = 0
+  InitialDelayVariance = 0
+  InitialConditionFlag = <ModelCondition>   ; condition flag set when the death starts (default = RUBBLE)
+
+  ; --- Wobble (gentle rocking while sinking) ---
+  WobbleMaxAnglePitch = 0
+  WobbleMaxAngleYaw = 0
+  WobbleMaxAngleRoll = 0
+  WobbleInterval = 0
+
+  ; --- Topple stage (ship tips over) ---
+  ToppleStyle = TOPPLE_FRONT   ; TOPPLE_FRONT, TOPPLE_BACK, TOPPLE_SIDE_LEFT, TOPPLE_SIDE_RIGHT (random if omitted)
+  ToppleFrontMinPitch = 0
+  ToppleFrontMaxPitch = 0
+  ToppleBackMinPitch = 0
+  ToppleBackMaxPitch = 0
+  ToppleSideMinRoll = 0
+  ToppleSideMaxRoll = 0
+  ToppleMinHeightOffset = 0
+  ToppleMaxHeightOffset = 0
+  ToppleDuration = 0
+  ToppleDurationVariance = 0
+  ToppleMinPushForce = 0
+  ToppleMaxPushForce = 0
+  ToppleMinPushForceSide = 0
+  ToppleMaxPushForceSide = 0
+  ToppleAngleCorrectionRate = 0   ; angular velocity used to settle the topple angle
+  ToppleConditionFlag = <ModelCondition>   ; condition flag set when toppling starts (default = RUBBLE)
+  FXStartTopple = <FXList>
+  OCLStartTopple = <OCL>
+
+  ; --- Sink stage (ship goes below water) ---
+  SinkHowFast = 100%       ; sink speed as a percentage
+  SinkConditionFlag = <ModelCondition>   ; condition flag set when sinking starts (default = RUBBLE)
+  FXStartSink = <FXList>
+  OCLStartSink = <OCL>
+  SinkAttachParticle = <ParticleSystem>   ; particle system attached while sinking (e.g. bubbles)
+  SinkAttachParticleBones = <Bone1> <Bone2> ...   ; bones to attach the particle to
+  SoundSinkLoop = <AudioEvent>            ; looping sound while sinking
+
+  ; --- Pilot / ground impact ---
+  OCLEjectPilot = <OCL>     ; OCL created to eject a pilot/crew
+  FXHitGround = <FXList>    ; FX when the wreck reaches the sea/ground floor
+  OCLHitGround = <OCL>      ; OCL when the wreck reaches the sea/ground floor
+End
+```
+
+Notes:
+* The three condition flags (`InitialConditionFlag`, `ToppleConditionFlag`, `SinkConditionFlag`) all default to `RUBBLE`. Set them to distinct states if you want different models/animations per stage.
+* `ToppleStyle` accepts the topple direction names; if omitted, a random direction is chosen.
+
+## HeightDieUpdate
+
+Added parameter:
+* `TargetHeightIncludesWater = No` - (If Yes, the target height check used to trigger the death also takes the water surface height into account, so the object dies relative to the water level rather than the terrain below it. Useful for projectiles/objects over water. Default = No)
+
+## Die Modules - Water Depth Conditions
+
+All Die modules (the shared `DieMux` conditions) now support restricting the death to a water depth range. This lets you trigger different death effects depending on how deep the water is (e.g. a normal death on land/shallow water, a sinking death in deep water).
+
+* `MinWaterDepth = 0.0` - (Minimum water depth required for this death module to trigger. Default = 0)
+* `MaxWaterDepth = 0.0` - (Maximum water depth allowed for this death module to trigger; 0 = no upper limit. Default = 0)
+
+# Bridges
+
+## Bridge.ini / TerrainRoad (Bridge type)
+
+* `BridgeHoleAreaPercentage = 100%` - (Percentage of the bridge span that is removed/becomes impassable when the bridge is destroyed. Lets you tune how much of the bridge collapses.)
+
+## BridgeBehavior
+
+Added parameters to push objects on a bridge when it is repaired:
+* `RepairPushDuration = 0` - (Duration in ms over which objects standing on the bridge are pushed up when the bridge is repaired/restored.)
+* `RepairPushForce = 0` - (Acceleration applied to objects on the bridge while it is being repaired.)
+
+## DrawBridgeUpdate (New) / DrawBridgeTowerUpdate (New)
+
+New modules implementing an openable "draw bridge" that can be raised and lowered, triggered via a special power.
+
+`DrawBridgeUpdate` (on the bridge object):
+```
+Behavior = DrawBridgeUpdate ModuleTag_DrawBridge
+  OpeningDuration = 0       ; time in ms to open (raise) the bridge
+  ClosingDuration = 0       ; time in ms to close (lower) the bridge
+  OpeningPushForce = 0      ; acceleration applied to objects when the bridge opens (pushes them off)
+  ClosingDamageTime = 0     ; time in ms during closing when objects underneath take damage
+End
+```
+
+`DrawBridgeTowerUpdate` (on the bridge tower/control object):
+```
+Behavior = DrawBridgeTowerUpdate ModuleTag_DrawBridgeTower
+  SpecialPowerTemplate = <SpecialPower entry>   ; special power that triggers opening/closing
+End
+```
+
+# Jumpjet / Special Ability Modules
+
+## SpecialAbilityUpdate
+
+Added parameters to control turning before an ability is used:
+* `RequiresMoveToTurn = No` - (If Yes, the unit must use its movement/locomotor to turn towards the target before the ability can fire, instead of snapping its facing.)
+* `FacingAngleTolerance = 0` - (Allowed facing angle error (in degrees) towards the target before the ability is considered "facing" the target.)
+
+## JumpjetContain (New)
+
+A contain module for a "jumpjet"-style carrier that launches and lands riders which fly using jumpjet missiles. Handles the flying/landing animation states and landing safety checks.
+
+```
+Behavior = JumpjetContain ModuleTag_Jumpjet
+  ;<TransportContain parameters>
+  FlyingConditionFlag = <ModelCondition>    ; condition flag set while flying
+  LandingConditionFlag = <ModelCondition>   ; condition flag set while landing
+  LandingDistance = 0.0                     ; distance from the ground at which landing begins
+  KillWhenLandingInWater = No               ; kill the unit if it tries to land in water
+  KillWhenLandingInWaterSlop = 0.0          ; extra water-depth tolerance before the water kill triggers
+  KillWhenLandingOnCliff = No               ; kill the unit if it tries to land on an (impassable) cliff
+  KillWhenLandingOnImpassable = No          ; kill the unit if it tries to land on impassable terrain
+End
+```
+
+## JumpjetMissileAIUpdate (New)
+
+AI update for the projectiles/riders launched by a jumpjet carrier.
+
+```
+Behavior = JumpjetMissileAIUpdate ModuleTag_JumpjetMissile
+  ScatterRadius = 0.0        ; random scatter radius around the target (default = 0)
+  MaxSearchRadius = 100.0    ; radius to search for targets (default = 100)
+  InitialPitchAngle = 0.0    ; initial launch pitch angle in degrees (default = 0)
+End
+```
+
+# Animation Blending
+
+A set of features to smoothly blend between animations and trigger frame-accurate effects. (PRs #85, #86, #91, #93)
+
+## W3DModelDraw (module level)
+
+* `KeepRecoilAcrossStates = No` - (If Yes, weapon recoil offset is kept when the model switches condition states, instead of being reset. Avoids the gun "snapping back" when the firing state changes. Default = No)
+
+## ConditionState parameters
+
+* `AnimationBlendTime = 0` - (Per ConditionState; number of animation frames to blend from the previous state's animation into this state's animation, for a smooth transition. Default = 0 = no blending)
+
+* `AutoConditionState = <ConditionFlag1> <ConditionFlag2> ...` - (Shorthand that auto-generates a combined condition state from the **previously defined** ConditionState by OR-ing in the listed condition flags. It copies the previous state's model/animation/overrides and creates a new state for each of the previous state's condition sets combined with the auto flags. It has no body.)
+
+  Requirements/notes:
+  - Must come after a regular ConditionState (it refers to the last defined one).
+  - Requires at least one condition flag.
+  - It is an asset error if it would produce a condition state that already exists.
+  - Useful for animation blending, e.g. to duplicate a state for an additional flag without retyping the whole block.
+
+* `FXEvent = <frame> <boneName> <FXList>` - (Per ConditionState; plays the given FXList at the given bone when the animation playback crosses the given frame number. Can be added multiple times. Lets you trigger effects at exact animation frames, e.g. footstep dust or muzzle smoke.)
+
+## AnimationSteeringUpdate (New)
+
+A client update that drives steering/lean animations based on the unit's turning.
+
+```
+ClientUpdate = AnimationSteeringUpdate ModuleTag_AnimSteer
+  MinAngle = 0           ; minimum turn angle (degrees) before a steering animation is used
+  SkipCenteringAnims = No   ; if Yes, do not play the "return to center" animations
+End
+```
+
+## W3DDecalDraw (New)
+
+A draw module that renders a single ground decal for its object. Mainly used together with the [Decal FX nugget](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/FXList-&-ParticleSystems#decal-entries) to create temporary decals (e.g. scorch marks, footprints) via FXLists.
+
+```
+Draw = W3DDecalDraw ModuleTag_Decal
+  Texture = <texture name>
+  Style = SHADOW_ALPHA_DECAL   ; SHADOW_DECAL, SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL
+  Color = R:255 G:255 B:255 A:255
+  Opacity = 100%
+  SizeX = 1.0       ; world-space size in X
+  SizeY = 1.0       ; world-space size in Y
+  FadeInTime = 0    ; ms to fade in
+  FadeOutTime = 0   ; ms to fade out (use with LifetimeUpdate)
+End
+```
+
+# Target Designator
+
+## SpecialPowerDesignatorUpdate (New)
+
+Update module that lets a unit "designate" an area, enabling special powers that require a designator (see [`NeedsTargetDesignator`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/SpecialPowers#new-parser-fields) on the SpecialPower). While active, it can show a radius decal and optionally apply a temporary status to objects in the area.
+
+```
+Behavior = SpecialPowerDesignatorUpdate ModuleTag_Designator
+  SpecialPowerTemplate = <SpecialPower entry>   ; the power that this designator enables
+  DesignatorRadius = 0.0       ; radius of the designated area
+  AlwaysShowDecal = No         ; always show the radius decal, even when the power is not ready
+  TriggerStatusType = <ObjectStatus>   ; status applied to objects in the designated area
+  TriggerStatusTime = 0        ; how long (ms) the status stays on after leaving the area
+  TriggerFX = <FXList>         ; FX played when the designator triggers
+End
+```
+
+# Crate / Salvage Upgrades
+
+## AutoHealBehavior
+
+Added parameters so that auto-healing can also grant salvage upgrades / promotions (e.g. a repair bay that "salvages" or veterans up units while healing them):
+* `GrantSalvageUpgrade = No` - (If Yes, apply a salvage crate upgrade to the unit while it is being healed.)
+* `GrantPromotion = No` - (If Yes, give the unit a veterancy level-up while it is being healed.)
+
+## CrateApplyUpgrade (New)
+
+An upgrade module that applies "crate"-style effects (salvage weapon/armor upgrades or a veterancy level-up) when triggered, reusing the salvage-crate logic.
+* `SalvageCrate = No` - (If Yes, apply a salvage weapon/armor upgrade. Only affects units that are `KINDOF_WEAPON_SALVAGER` / `KINDOF_ARMOR_SALVAGER` and not already at the highest salvage tier.)
+* `LevelUp = No` - (If Yes, grant a veterancy level-up, up to HEROIC, if the unit is trainable.)
+
+## Crate.ini (CrateData)
+
+* `AllowWater = No` - (If Yes, this salvage/pickup crate may be created on water. By default crates are only created on land. Default = No)
+
+# Multiple Portable Structures (Overlord contain)
+
+`OverlordContain` (and Overlord-style contain redirection) now allows holding multiple add-ons at once, as long as they are `KINDOF_PORTABLE_STRUCTURE`. Objects with this KindOf are always added directly to the Overlord's own contain list (rather than being redirected to a single passenger), so several portable structures can be mounted on the same carrier. See also [MultiAddOnContain](#multiaddoncontain-new).
 
 # Misc Improvements
 

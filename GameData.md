@@ -46,12 +46,37 @@ Tint Colors:
 * `ChronoDamageParticleSystemMedium = ChronoSparksMedium`  ; ParticleSystem applied to everyting else. (BOX volume scales to unit geometry)
 * `ChronoDamageParticleSystemSmall = ChronoSparksSmall`   ; ParticleSystem applied to INFANTRY. (BOX volume scales to unit geometry)
   
+## Water Depth Terrain Lighting
+
+<< WORK IN PROGRESS -- DO NOT USE YET -- CAUSES ISSUES WHEN USED IN MAP.INI>>
+
+Added support to tint terrain ambient lighting based on terrain height. The main purpose is to darken terrain the deeper it is below the water surface, to create an underwater depth effect.
+
+* `TerrainHeightAmbientLightStart = -1` - (Terrain height at which the effect begins. Above this height no tint is applied. Default = -1 = disabled)
+* `TerrainHeightAmbientLightHeight1 = -1` - (Height at which `TerrainHeightAmbientLightColor1` is fully reached)
+* `TerrainHeightAmbientLightHeight2 = -1` - (Height at which `TerrainHeightAmbientLightColor2` is fully reached)
+* `TerrainHeightAmbientLightColor1 = R:0 G:0 B:0` - (Tint color reached at Height1)
+* `TerrainHeightAmbientLightColor2 = R:0 G:0 B:0` - (Tint color reached at Height2)
+* `TerrainHeightAmbientLightAdditive = No` - (If Yes, the colors are added to the ambient light instead of blended/multiplied)
+
+Notes:
+* The tint blends from no effect at `...Start`, towards Color1 at `...Height1`, and towards Color2 at `...Height2`, allowing a two-step gradient (e.g. shallow water vs. deep water).
+* The whole feature is disabled by default (start height = -1).
+
 ## Default Excluded Death types
 
 Example:
 * `DefaultExcludedDeathTypes = CHRONO`
 
 This means the listed death types will be excluded from any Death module that uses "ALL -XXX" notation. It can be explicitly added by using "+" notation, e.g. "ALL +CHRONO". This can be used to define global exceptions without having to edit every existing death module.
+
+## Scorchmarks on Water
+
+* `HideScorchmarksAboveGround = No` - (If Yes, scorch mark decals are not drawn when their position is above the terrain, e.g. on top of the water surface. Useful to avoid floating scorch marks for naval combat. Default = No)
+
+## Singleplayer Chat Window
+
+* `EnableSingleplayerChatwindow = No` - (If Yes, the in-game chat window (Enter key) can be opened in singleplayer and skirmish games. This is required to use [Chat Commands](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/ChatCommands). Default = No)
 
 # MiscAudio.ini
 
