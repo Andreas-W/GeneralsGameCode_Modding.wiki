@@ -49,6 +49,32 @@ Laser weapons are hardcoded to hit with an offset of 10.0 above the target unit'
 
 * `LaserGroundTargetHeight = 0.0` - Lasers will hit this high above the ground when attacking the ground (e.g. force fire).
 
+## Damage Variance
+
+`PrimaryDamage` and `SecondaryDamage` now accept an optional random range instead of a single fixed value.
+
+* `PrimaryDamage = 100` - fixed damage (vanilla behavior)
+* `PrimaryDamage = Min:50 Max:100` - each shot rolls a random damage value between Min and Max
+* `SecondaryDamage = Min:10 Max:30` - same for secondary (splash) damage
+
+Notes:
+- Backwards compatible: a plain number works as before (no variance).
+- The value is rolled once per shot. The weapon bonus damage scalar (e.g. veterancy) is applied to both the nominal value and the variance.
+
+## Damage Taper Off
+
+Scale damage down towards the edge of the blast radius, so the center hits harder than the rim.
+
+* `PrimaryDamageTaperOff = 1.0` - (Factor of primary damage applied at the edge of the `PrimaryDamageRadius`. `1.0` = no taper (default, full damage across the whole radius); `0.5` = half damage at the edge, full at the center.)
+* `SecondaryDamageTaperOff = 1.0` - (Same, for the secondary damage radius.)
+
+## Damage / Radius Scaling by Engagement Distance
+
+Scale a weapon's damage and radii based on how far the target is, interpolated from point-blank to the weapon's attack range. Useful e.g. for artillery/naval guns that are stronger up close or at long range.
+
+* `DamageFactorAtMaxRange = 1.0` - (Damage multiplier reached at maximum attack range. `1.0` = no scaling (default). At point-blank the factor is `1.0`, interpolating to this value at max range.)
+* `RadiusFactorAtMaxRange = 1.0` - (Same, applied to the damage radii. Also affects the radius used to align the detonation FX.)
+* `ScatterRadiusFactorAtMaxRange = 1.0` - (Same, applied to the weapon's `ScatterRadius`, so shots scatter more/less depending on distance.)
 
 # WeaponExtend
 

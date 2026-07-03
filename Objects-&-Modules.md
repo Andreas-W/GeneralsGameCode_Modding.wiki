@@ -958,6 +958,11 @@ All Die modules (the shared `DieMux` conditions) now support restricting the dea
 * `MinWaterDepth = 0.0` - (Minimum water depth required for this death module to trigger. Default = 0)
 * `MaxWaterDepth = 0.0` - (Maximum water depth allowed for this death module to trigger; 0 = no upper limit. Default = 0)
 
+## BunkerBusterBehavior
+
+Added parameter:
+* `WorksOverWater = Yes` - (If Yes (default), the bunker buster triggers its behavior even when it hits the water surface. Set to No to make it ignore targets over water.)
+
 # Bridges
 
 ## Bridge.ini / TerrainRoad (Bridge type)

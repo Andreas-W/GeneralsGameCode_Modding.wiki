@@ -72,3 +72,14 @@ Fixed an issue where TransitionStates are incorrectly initialized of Night or Sn
 
 ## Fixed FXLists being wrongly aligned
 By default, FXList without "OrientToObject = Yes" will not have their offset aligned to the parent object. This prevents the issue of large effects like Nuke mushroom clouds to be "drifting away". The original behavior can be restored by using "OrientOffset = Yes".
+
+## Fixed shared weapon reload
+Fixed an issue with `WeaponReloadSharedAcrossSets` (see [Objects & Modules](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#weaponset)) where reload time / ammo count was not shared correctly when switching between weapon sets.
+
+## Fixed looping firing sound issue
+### Module: FiringTracker
+Fixed an issue where a weapon's looping firing sound could keep playing after the unit stopped firing.
+
+## Fixed LocomotorWorksWhenDisabled
+### Module: AIUpdate
+Fixed and added safeguards for `LocomotorWorksWhenDisabled`, so disabled units with this flag move correctly across the various AIUpdate types.

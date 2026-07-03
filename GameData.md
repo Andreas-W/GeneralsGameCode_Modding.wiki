@@ -74,6 +74,10 @@ This means the listed death types will be excluded from any Death module that us
 
 * `HideScorchmarksAboveGround = No` - (If Yes, scorch mark decals are not drawn when their position is above the terrain, e.g. on top of the water surface. Useful to avoid floating scorch marks for naval combat. Default = No)
 
+## Weapon Scatter on Water
+
+* `WeaponScatterOnWaterSurfaceDefault = No` - (Default value for the per-weapon `ScatterOnWaterSurface` flag when it is not set explicitly on a WeaponTemplate. Controls whether scattered shots that land on water detonate at the water surface. Individual weapons can still override this via `ScatterOnWaterSurface` in Weapon.ini. Default = No)
+
 ## Singleplayer Chat Window
 
 * `EnableSingleplayerChatwindow = No` - (If Yes, the in-game chat window (Enter key) can be opened in singleplayer and skirmish games. This is required to use [Chat Commands](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/ChatCommands). Default = No)
