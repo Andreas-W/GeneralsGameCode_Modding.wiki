@@ -196,6 +196,8 @@ Update: removed this, because it didn't work. You will need to grant a dummy upg
 Added new parameter to modify XP value of a unit (i.e. XP that is gained for the enemy when the unit is killed)
 * `AddXPValueScalar = 0.0` - Additive modifier for XP value scalar. I.e.: XPValueNew = XPValueOld * (1.0 + AddXPValueScalar).
 
+* `SetMaxVeterancyLevel = <VeterancyLevel>` - (Raises the unit's maximum veterancy level (e.g. to `LEVEL_FOUR` or `LEVEL_FIVE`) when this upgrade is active. Lets you unlock the extra veterancy levels via an upgrade. See [Veterancy Object Parameters](#veterancy-object-parameters).)
+
 
 ## Laser Improvements
 
@@ -1121,6 +1123,170 @@ An upgrade module that applies "crate"-style effects (salvage weapon/armor upgra
 # Multiple Portable Structures (Overlord contain)
 
 `OverlordContain` (and Overlord-style contain redirection) now allows holding multiple add-ons at once, as long as they are `KINDOF_PORTABLE_STRUCTURE`. Objects with this KindOf are always added directly to the Overlord's own contain list (rather than being redirected to a single passenger), so several portable structures can be mounted on the same carrier. See also [MultiAddOnContain](#multiaddoncontain-new).
+
+# Water Genpower Support
+
+Improvements to make existing generals-power superweapons work correctly over water. (PR #97)
+
+## SpectreGunshipUpdate
+
+* `HitWaterSurface = No` - (If Yes, the gunship's strafing shots detonate at the water surface instead of passing through / hitting the sea floor.)
+* `GattlingStrafeFXParticleSystemWater = <ParticleSystem>` - (Particle system used for strafe impacts that land on water, instead of the regular land FX.)
+
+## ParticleUplinkCannonUpdate
+
+* `HitWaterSurface = No` - (If Yes, the uplink cannon beam detonates at the water surface over water.)
+
+See also [OrbitalBeamUpdate `HitWaterSurface`](#orbitalbeamupdate-new) and the [DeliverPayload `StrafingWeaponTargetsWater`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Object-Creation-List#deliverpayload) flag.
+
+# Veterancy
+
+## Veterancy Object Parameters
+
+With the two extra veterancy levels (`LEVEL_FOUR`, `LEVEL_FIVE`; see [New Enum Definitions](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#veterancy-levels)), the per-object veterancy parameters now support up to 6 levels:
+
+* `MaxVeterancyLevel = HEROIC` - (The highest veterancy level this object may ever reach. Default = `HEROIC` (vanilla behavior). Set to `LEVEL_FOUR` / `LEVEL_FIVE` to allow the extra levels.)
+* `ExperienceRequired = <lvl0> <lvl1> ... <lvl5>` - (XP required to reach each level. Accepts up to 6 values now.)
+* `ExperienceValue = <lvl0> <lvl1> ... <lvl5>` - (XP granted to the killer when this object is destroyed, per level. Up to 6 values.)
+* `SkillPointValue = <lvl0> <lvl1> ... <lvl5>` - (Skill points granted per level. Up to 6 values.)
+
+Notes:
+* Health bonuses for the new levels are set in GameData via `HealthBonus_Four` / `HealthBonus_Five`.
+* The maximum level can also be raised at runtime via the [`SetMaxVeterancyLevel`](#experiencescalarupgrade) upgrade.
+
+## RiderChangeContain
+
+Extended from 8 to 16 rider slots. Additional slots `Rider9` through `Rider16` can now be defined, using the same syntax as `Rider1`-`Rider8`. Corresponding `RIDER9`-`RIDER16` enums were added for ArmorSet/WeaponSet/ModelCondition/ObjectStatus (see [New Enum Definitions](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#rider-slots-combat-bike)).
+
+# On-Kill Modules
+
+Two new behavior modules that trigger an effect when the object **kills** another object. Both share a common set of "kill condition" parameters (`KillMux`) that filter which kills count.
+
+## Shared Kill Conditions (KillMux)
+
+These parameters are available on both On-Kill modules below:
+
+* `KilledKindOf = <KindOf list>` - (Only trigger when the killed victim matches these KindOfs.)
+* `ForbiddenKilledKindOf = <KindOf list>` - (Do not trigger if the victim matches any of these KindOfs.)
+* `RequiresAllKindOfs = No` - (If Yes, the victim must match all `KilledKindOf` entries instead of any.)
+* `RequiredKilledStatus = <ObjectStatus list>` - (Victim must have these status flags.)
+* `ForbiddenKilledStatus = <ObjectStatus list>` - (Victim must not have these status flags.)
+* `KilledRelationship = <ALLIES | ENEMIES | NEUTRALS>` - (Only count kills of victims with this relationship to the killer.)
+* `DamageTypes = <DamageType flags>` - (Only trigger if the killing blow used one of these damage types. NONE/ALL +X -Y notation.)
+* `DeathTypes = <DeathType flags>` - (Only trigger for these death types.)
+* `TriggerChance = 100%` - (Chance to trigger on a qualifying kill.)
+* `CooldownTime = 0` - (Minimum time (ms) between triggers.)
+
+## CreateObjectOnKillBehavior (New)
+
+Spawns an OCL when the object kills a qualifying victim.
+```
+Behavior = CreateObjectOnKillBehavior ModuleTag_CreateOnKill
+  StartsActive = Yes
+  ; --- shared KillMux conditions (see above) ---
+  KilledKindOf = INFANTRY
+  ; --- module params ---
+  CreationList = <OCL entry>          ; OCL spawned at the victim's location
+  CreateAtKillerLocation = No         ; if Yes, spawn at the killer's position instead of the victim's
+  CreateObjectForVictim = No          ; if Yes, the created object is owned by the victim's player instead of the killer's
+End
+```
+
+## FireWeaponOnKillBehavior (New)
+
+Fires a weapon at the victim when the object kills a qualifying target.
+```
+Behavior = FireWeaponOnKillBehavior ModuleTag_FireOnKill
+  StartsActive = Yes
+  ; --- shared KillMux conditions (see above) ---
+  KilledKindOf = VEHICLE
+  ; --- module params ---
+  KillWeapon = <Weapon entry>         ; weapon fired at the victim on kill
+End
+```
+
+# Superweapon / Special Power Update Modules
+
+## OrbitalBeamUpdate (New)
+
+A special power update module for an "orbital beam" style superweapon that charges up several beams and then fires a final beam/weapon. (PR #99)
+
+```
+Behavior = OrbitalBeamUpdate ModuleTag_OrbitalBeam
+  SpecialPowerTemplate = <SpecialPower entry>   ; (via SpecialPowerModule params)
+  InitialDelay = 0             ; ms before the sequence starts
+  InitialSound = <AudioEvent>
+
+  ; --- Charge beams (multiple beams that converge before the final shot) ---
+  NumChargeBeams = 1
+  ChargeBeamName = <LaserName>            ; laser template used for charge beams
+  ChargeBeamRadius = 0.0                  ; radius the charge beams spread over
+  ChargeBeamHeight = 0.0
+  ChargeBeamRotation = 0                  ; rotation angle (degrees)
+  ChargeBeamsStartCenter = No             ; start beams from the center
+  ChargeBeamInterpolation = <InterpolationType>   ; how the beams move in
+  RandomizeChargeBeamOrder = No
+  ChargeBeamStartFX = <FXList>
+  ChargeSound = <AudioEvent>
+  ChargeWeapon = <Weapon entry>           ; weapon(s) fired per charge beam (can repeat)
+  ChargeBeamParticleSystem = <ParticleSystem> ...       ; particle systems for the charge beam
+  ChargeBeamParticleSystemLand  = <ParticleSystem> ...  ; used over land
+  ChargeBeamParticleSystemWater = <ParticleSystem> ...  ; used over water
+  DelayBetweenChargeBeams = 0
+  DelayChargeToAnim = 0
+  BeamAnimationDuration = 0
+  DelayAnimationToFinal = 0
+
+  ; --- Final beam / weapon ---
+  FinalBeamName = <LaserName>
+  FinalBeamDuration = 0
+  FinalWeapon = <Weapon entry>
+  FinalFX = <FXList>
+
+  HitWaterSurface = No          ; if Yes, beam/effects detonate at the water surface over water
+End
+```
+Note: many fields have a matching `...Frames` internal name; all `Delay`/`Duration` values are in milliseconds. Refer to the field list for the full set.
+
+## ChronoSphereUpdate (New)
+
+Special power update module implementing a Chronosphere-style teleport superweapon: teleports units from a source area to a target area after a delay. (PR #100)
+
+```
+Behavior = ChronoSphereUpdate ModuleTag_Chrono
+  SpecialPowerTemplate = <SpecialPower entry>
+  Radius = 0.0                 ; radius of the source/target area
+  RequiredKindOf = <KindOf list>     ; only these units are teleported
+  ForbiddenKindOf = <KindOf list>    ; these units are never teleported
+  TeleportDelay = 0            ; ms between activation and the teleport happening
+  SourceFX = <FXList>          ; FX at the source area
+  SourceOCL = <OCL>            ; OCL at the source area
+  TargetFX = <FXList>          ; FX at the target area
+  TargetOCL = <OCL>            ; OCL at the target area
+  UnitSourceFX = <FXList>      ; FX on each teleported unit at the source
+  UnitTargetFX = <FXList>      ; FX on each teleported unit at the target
+End
+```
+
+## MultiLocationSpecialPowerUpdate (New)
+
+Special power update that can create objects/OCLs at multiple resolved map locations (e.g. edges relative to the source/target). Used together with the [multi-target CommandButton](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/SpecialPowers#multi-target-special-powers) fields.
+
+```
+Behavior = MultiLocationSpecialPowerUpdate ModuleTag_MultiLoc
+  SpecialPowerTemplate = <SpecialPower entry>
+  CreateLocation = CREATE_AT_EDGE_NEAR_SOURCE   ; where the OCL/object is created
+  ; valid values:
+  ;   CREATE_AT_EDGE_NEAR_SOURCE (default)
+  ;   CREATE_AT_EDGE_NEAR_TARGET
+  ;   CREATE_AT_EDGE_FARTHEST_FROM_TARGET
+  ;   CREATE_AT_LOCATION
+  InitialDelay = 0        ; ms before the first creation
+  Delay = 0               ; ms between creations at each location
+  OCL = <OCL entry>       ; default OCL created at each location
+  UpgradeOCL = <Upgrade> <OCL>   ; optional per-upgrade OCL override (can repeat)
+End
+```
 
 # Misc Improvements
 

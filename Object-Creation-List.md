@@ -25,3 +25,4 @@ Added parameters to the `DeliverPayload` nugget:
 
 * `TargetOffset = X:0.0 Y:0.0` - (2D offset (relative to the delivery direction) applied to the payload's target/drop point. Combined with the formation size to spread out multiple delivered objects.)
 * `FireWeaponSlots = PRIMARY` - (Which weapon slot(s) the delivering object fires while delivering the payload. Accepts a list of weapon slots, e.g. `PRIMARY SECONDARY`. Default = PRIMARY)
+* `StrafingWeaponTargetsWater = No` - (If Yes, a strafing delivery (e.g. A-10 strafe genpower) will also target the water surface, so shots detonate on water instead of passing through. Default = No)

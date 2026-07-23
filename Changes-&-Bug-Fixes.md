@@ -83,3 +83,6 @@ Fixed an issue where a weapon's looping firing sound could keep playing after th
 ## Fixed LocomotorWorksWhenDisabled
 ### Module: AIUpdate
 Fixed and added safeguards for `LocomotorWorksWhenDisabled`, so disabled units with this flag move correctly across the various AIUpdate types.
+
+## Veterancy weapon FX for scatter/secondary projectiles
+Projectiles (`DumbProjectileBehavior`, `FreeFallProjectileBehavior`, `MissileAIUpdate`, `NeutronMissileUpdate`) now snapshot the **launcher's** veterancy level and use it to pick the per-veterancy weapon FX (`VeterancyProjectileExhaust`, `VeterancyFireFX`, `VeterancyProjectileDetonationFX`, `VeterancyFireOCL`, ...). This makes veterancy-based exhaust/FX work correctly for ScatterShot and other secondary weapon effects.

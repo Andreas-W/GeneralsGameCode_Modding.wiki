@@ -74,6 +74,27 @@ This means the listed death types will be excluded from any Death module that us
 
 * `HideScorchmarksAboveGround = No` - (If Yes, scorch mark decals are not drawn when their position is above the terrain, e.g. on top of the water surface. Useful to avoid floating scorch marks for naval combat. Default = No)
 
+## Reverse Movement
+
+* `ReverseMoveIgnoreAngleThreshold = No` - (Global override. If Yes, the per-locomotor `BackwardsMoveAngleThreshold` is ignored and units decide to reverse based only on distance. See [Locomotor reverse movement](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Locomotor#reverse-backwards-movement). Default = No)
+
+## Smart Garrison
+
+`SmartGarrison` is a command that distributes a selected group of units across a target transport/structure **and nearby transports** (round-robin), instead of cramming everyone into the clicked one. Triggered by holding ALT while issuing the garrison command (or via a CommandButton with the `SmartGarrison` command).
+
+* `SmartGarrisonRange = 100.0` - (Radius searched around the clicked target for additional transports/structures to distribute units into. Default = 100.0)
+
+## Extra Veterancy Levels
+
+Added two extra veterancy levels above HEROIC (see [New Enum Definitions](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#veterancy-levels)). Health bonuses for the new levels are defined here:
+
+* `HealthBonus_Four = 0%` - (Health bonus (percent) at veterancy level `LEVEL_FOUR`.)
+* `HealthBonus_Five = 0%` - (Health bonus (percent) at veterancy level `LEVEL_FIVE`.)
+
+Notes:
+* These extend the existing `HealthBonus_Veteran` / `HealthBonus_Elite` / `HealthBonus_Heroic` parameters.
+* See [ThingTemplate veterancy parameters](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#veterancy-object-parameters) for per-object level configuration.
+
 ## Weapon Scatter on Water
 
 * `WeaponScatterOnWaterSurfaceDefault = No` - (Default value for the per-weapon `ScatterOnWaterSurface` flag when it is not set explicitly on a WeaponTemplate. Controls whether scattered shots that land on water detonate at the water surface. Individual weapons can still override this via `ScatterOnWaterSurface` in Weapon.ini. Default = No)

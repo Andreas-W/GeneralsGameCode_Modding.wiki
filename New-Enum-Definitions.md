@@ -134,6 +134,26 @@ Bonus values can be defined in GameData.ini (no bonus by default). Example:
 
 `WeaponBonus = CONTAINED RANGE 125%`
 
+## Veterancy Levels
+
+Added two extra veterancy levels above HEROIC, for a total of 6 (`REGULAR`, `VETERAN`, `ELITE`, `HEROIC`, `LEVEL_FOUR`, `LEVEL_FIVE`).
+
+* `LEVEL_FOUR`
+* `LEVEL_FIVE`
+
+Used by the object veterancy parameters (`MaxVeterancyLevel`, `ExperienceRequired`, `ExperienceValue`, `SkillPointValue`), the [`SetMaxVeterancyLevel`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#experiencescalarupgrade) upgrade, and the `HealthBonus_Four` / `HealthBonus_Five` GameData parameters.
+
+## Rider Slots (Combat Bike)
+
+Extended `RiderChangeContain` from 8 to 16 rider slots. Corresponding enums were added for the new slots (9-16):
+
+* ArmorSetFlags: `RIDER9` ... `RIDER16`
+* WeaponSetFlags: `RIDER9` ... `RIDER16`
+* ModelConditions: `RIDER9` ... `RIDER16`
+* ObjectStatus: `STATUS_RIDER9` ... `STATUS_RIDER16`
+
+See [RiderChangeContain](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#riderchangecontain).
+
 # New Enum Types
 
 ## TintStatus Types

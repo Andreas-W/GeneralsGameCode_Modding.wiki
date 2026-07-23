@@ -50,6 +50,23 @@ SpecialPower SupW_SpecialPowerChronoSphere
 End
 ```
 
+# CommandButton.ini
+
+## Multi-Target Special Powers
+
+Added CommandButton parameters to let a special power be aimed at **multiple target points** in one activation (used together with the [MultiLocationSpecialPowerUpdate](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#multilocationspecialpowerupdate-new) module). The player places an anchor and then several target points.
+
+* `NumberOfTargets = 1` - (How many target points the player must place for this power.)
+* `TargetRadius = 0.0` - (Radius cursor shown at each target point.)
+* `TargetDecalRadius = 0.0` - (Radius of the decal drawn at each placed target point.)
+* `TargetRadiusMode = <mode>` - (How the target radius is interpreted/displayed.)
+* `AnchorRadius = 0.0` - (Radius around the initial anchor point within which targets must be placed.)
+* `AnchorDecalRadius = 0.0` - (Radius of the decal drawn at the anchor point.)
+* `AnchorRadiusCursorType = <RadiusCursor>` - (Radius cursor type shown for the anchor.)
+* `MarkerObject = <ObjectTemplate>` - (Object placed as a visual marker at each confirmed target point.)
+* `MarkerFX = <FXList>` - (FXList played at each confirmed target point.)
+* `SecondCursorName = <cursor>` - (Mouse cursor used while placing the additional target points, after the anchor.)
+
 # Eva.ini
 
 ## New Eva events:
