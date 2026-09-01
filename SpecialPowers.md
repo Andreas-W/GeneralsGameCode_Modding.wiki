@@ -30,6 +30,9 @@ Optional credits cost to activate the special power. When set (> 0), the player 
 `NeedsTargetDesignator = No`  
 When Yes, this special power can only be fired while a valid target designator is active for the player (see the [SpecialPowerDesignatorUpdate](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#specialpowerdesignatorupdate-new) module). Used to gate a superweapon behind a "designate target" unit/ability. Default = No.
 
+`StartsReady = No`  
+If Yes, the special power is ready to fire immediately once available (no initial reload wait). Default = No (normal reload-on-creation behavior).
+
 ### Code Example: 
 ```
 SpecialPower SupW_SpecialPowerChronoSphere
@@ -166,6 +169,7 @@ Example Code in the gunship unit:
     ; Locomotorset change happens at reaching the target and end of OrbitTime (NORMAL to PANIC like spectre) 
     TargetingReticleRadius = 25 ; Like spectre
     GunshipOrbitRadius = 400 ;radius from target point at where to go in attack mode
+    AreaDecalRadius = 250 ; radius of the AttackAreaDecal, independent of AttackAreaRadius
     MainTurrets = 2 ; how many turrets are main, should have at least one, must be first x contained objects
     SideTurrets = 2 ; how many turrets are side, must be contained after mainTurrets
     AATurrets = 2 ; how many turrets are aa, must be contained after sideTurrets

@@ -48,20 +48,7 @@ Tint Colors:
   
 ## Water Depth Terrain Lighting
 
-<< WORK IN PROGRESS -- DO NOT USE YET -- CAUSES ISSUES WHEN USED IN MAP.INI>>
-
-Added support to tint terrain ambient lighting based on terrain height. The main purpose is to darken terrain the deeper it is below the water surface, to create an underwater depth effect.
-
-* `TerrainHeightAmbientLightStart = -1` - (Terrain height at which the effect begins. Above this height no tint is applied. Default = -1 = disabled)
-* `TerrainHeightAmbientLightHeight1 = -1` - (Height at which `TerrainHeightAmbientLightColor1` is fully reached)
-* `TerrainHeightAmbientLightHeight2 = -1` - (Height at which `TerrainHeightAmbientLightColor2` is fully reached)
-* `TerrainHeightAmbientLightColor1 = R:0 G:0 B:0` - (Tint color reached at Height1)
-* `TerrainHeightAmbientLightColor2 = R:0 G:0 B:0` - (Tint color reached at Height2)
-* `TerrainHeightAmbientLightAdditive = No` - (If Yes, the colors are added to the ambient light instead of blended/multiplied)
-
-Notes:
-* The tint blends from no effect at `...Start`, towards Color1 at `...Height1`, and towards Color2 at `...Height2`, allowing a two-step gradient (e.g. shallow water vs. deep water).
-* The whole feature is disabled by default (start height = -1).
+**Moved:** this feature was reworked and is no longer configured in `GameData.ini`. It is now a per-map setting in a `MapData` block — see [MapData](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/MapData#water-depth-terrain-lighting). The "work in progress" issues from the old `GameData.ini`-based version are resolved.
 
 ## Default Excluded Death types
 
@@ -98,6 +85,12 @@ Notes:
 ## Weapon Scatter on Water
 
 * `WeaponScatterOnWaterSurfaceDefault = No` - (Default value for the per-weapon `ScatterOnWaterSurface` flag when it is not set explicitly on a WeaponTemplate. Controls whether scattered shots that land on water detonate at the water surface. Individual weapons can still override this via `ScatterOnWaterSurface` in Weapon.ini. Default = No)
+
+## Radius Decals Above Water
+
+* `RadiusDecalsAboveWater = No` - (Global default. If Yes, radius decals (e.g. weapon/special-power range indicators, [RadiusDecalBehavior](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#radiusdecalbehavior-new)) render above the water surface instead of being hidden/clipped by it. Default = No)
+
+Note: a separate per-decal override exists for FXList-driven decals — see [W3DDecalDraw `RenderAboveWater`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#w3ddecaldraw-new).
 
 ## Singleplayer Chat Window
 

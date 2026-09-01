@@ -56,3 +56,4 @@ With these defined (and `EnableSingleplayerChatwindow = Yes`), typing `money` in
 Notes:
 * Commands run only for the local player, in singleplayer/skirmish. They are intended for testing/debugging and custom cheat setups.
 * `AddVeterancyLevel` and `AddSalvageTier` act on the currently selected units.
+* Fixed: `SpawnObjectAtCursor` now spawns the object through the game logic (in sync with the simulation) instead of directly on the client, avoiding desyncs/incorrect placement.

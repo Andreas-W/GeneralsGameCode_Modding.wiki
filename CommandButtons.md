@@ -32,3 +32,7 @@ Add the button to the unit's `CommandSet` like any other command button.
 ## Multi-Target Special Powers
 
 CommandButton parameters were added to aim a special power at multiple target points in one activation (`NumberOfTargets`, anchor/target radii, markers, ...). See [Multi-Target Special Powers](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/SpecialPowers#multi-target-special-powers).
+
+## Sidebar Button Capacity
+
+A `CommandSet` (sidebar) can now hold up to **32** command buttons, up from the vanilla limit of 18.

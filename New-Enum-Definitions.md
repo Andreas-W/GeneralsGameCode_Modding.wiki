@@ -51,6 +51,7 @@ These kindofs have some hardcoded functions attached to them and should not be u
 * `DISABLE_INFANTRY_LIGHTING` - Disables infantry ambient lighting for infantry
 * `TELEPORTER` - Used with TeleportAIUpdate module. Required for pathfinding tweaks.
 * `SHOW_PROGRESS_BAR` - Allows the object to show progress bar above healthbar (used for EnergyShields)
+* `NO_ATTACK_WARNING` - Suppresses the "under attack" EVA/radar alarm event when this object is attacked.
 
 ### Generic KindOfs
 
@@ -84,6 +85,13 @@ New generic kindofs were added. These do not serve any internal purposes beyond 
 * `EXTRA14`
 * `EXTRA15`
 * `EXTRA16`
+
+## RadiusCursorType
+
+New radius cursor types were added, usable in `RadiusCursorType =` fields (Weapon/SpecialPower):
+
+* `JUMPJET` - used for Jumpjet-related abilities
+* `ATTACK_DAMAGE_AREA2`, `ATTACK_DAMAGE_AREA3`, `ATTACK_DAMAGE_AREA4` - extra tiers alongside the vanilla `ATTACK_DAMAGE_AREA`, for weapons/powers that need more than one distinctly-styled damage-area cursor.
 
 ## Locomotor Sets
 
@@ -129,6 +137,14 @@ Conditionstate used for TeleporterAIUpdate
 Added new WeaponBonus types for the following conditions:
 
 * `CONTAINED` - this bonus is applied to passengers in TransportContain (similar to GARRISONED)
+* `FRENZY_FOUR`, `FRENZY_FIVE` - extra tiers above the vanilla FRENZY_ONE/TWO/THREE
+* `BOOST_ONE`, `BOOST_TWO`, `BOOST_THREE` - generic "boost" bonus tiers, for use with the `BuffTemplate` `WeaponBonus` FlagModifier (see [BuffSystem](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/BuffSystem))
+* `DEMORALIZED_ONE`, `DEMORALIZED_TWO`, `DEMORALIZED_THREE` - generic "demoralized" penalty tiers
+* `TARGET_PAINT_ONE`, `TARGET_PAINT_TWO`, `TARGET_PAINT_THREE` - bonus applied to a target that has been "painted" (e.g. by a target designator)
+* `CRYO_ONE`, `CRYO_TWO`, `CRYO_THREE` - generic "cryo/slow" penalty tiers (used e.g. by the Cryo Bomb buff example in [BuffSystem](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/BuffSystem))
+* `VETERANCY_FOUR`, `VETERANCY_FIVE` - bonus tiers matching the new `LEVEL_FOUR`/`LEVEL_FIVE` veterancy ranks
+* `BATTLEPLAN_BOMBARDMENT_TWO`, `BATTLEPLAN_HOLDTHELINE_TWO`, `BATTLEPLAN_SEARCHANDDESTROY_TWO` - second-tier battle plan bonuses
+* `EXTRA1` ... `EXTRA8` - free-to-use slots reserved for mods
 
 Bonus values can be defined in GameData.ini (no bonus by default). Example:
 
@@ -171,6 +187,12 @@ Values:
 * `SHIELDED`
 * `DEMORALIZED`
 * `BOOST`
+* `TELEPORT_RECOVER` - Chrono Legionnaire-style teleport recovery tint
+* `DISABLED_CHRONO` - see [GameData ChronoGun parameters](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/GameData#chronogun-parameters)
+* `GAINING_CHRONO_DAMAGE` - see [GameData ChronoGun parameters](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/GameData#chronogun-parameters)
+* `FORCE_FIELD`
+* `IRON_CURTAIN`
+* `FROZEN`
 * `EXTRA1`
 * `EXTRA2`
 * `EXTRA3`
@@ -179,5 +201,7 @@ Values:
 * `EXTRA6`
 * `EXTRA7`
 * `EXTRA8`
+* `EXTRA9`
+* `EXTRA10`
 
 

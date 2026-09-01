@@ -4,8 +4,9 @@
 Added support for UpgradeCameo6-9 slots. These need to be defined in the controlbar .wnd files to work.
 
 ## WeaponSet
-Added new parameter to an object's WeaponSet definition
+Added new parameters to an object's WeaponSet definition
 * `WeaponReloadSharedAcrossSets = No` - If a unit switched between weaponset, it's reload time and ammo count (in percent) will be kept. For instance Migs will not reload in air when they get BlackNapalm. 
+* `ShareWeaponClip = No` - (If Yes, all weapon slots in this WeaponSet draw from one shared ammo clip instead of reloading independently: firing any slot also ticks down the clip of every other slot in the set.)
 
 ### AutoChooseSources
 Added new types for AutoChooseSources
@@ -462,6 +463,8 @@ Parameters:
 * `CostModifierPercentage = 0` - Percentage amount that the unit's costs are modified
 * `BuildTimeModifierPercentage = 0` - Percentage amount that the unit's build time is modified
 * `UnitTemplateName = <Name of an Object>` - The unit to apply this bonus to. (multiple lines are allowed)
+* `IsOneShotUpgrade = No` - (If Yes, the bonus is applied once and is not tracked/removed - matches the old, pre-stacking behavior. If No (default), the bonus is now correctly removed if the upgrade module is deleted, and transferred to the new owner if the object is captured.)
+* `BonusStacksWith = NO_STACKING` - (Controls stacking when the same unit type receives this bonus from multiple sources. Options: `NO_STACKING` (default; a second source does not add further bonus), `SAME_TYPE` (stacks with bonuses from any source, including the same upgrade/object type), `OTHER_TYPE` (stacks only with bonuses coming from a different source object type).)
 
 **Example**
 ```
@@ -471,11 +474,26 @@ Behavior = UnitProductionBonusUpgrade ModuleTag_01
   BuildTimeModifierPercentage = -80%    ; Build time is reduced by 80%
   UnitTemplateName = Tank_ChinaInfantryRedguard    ; The units this bonus applies to
   UnitTemplateName = Tank_ChinaTankBattleMaster
+  BonusStacksWith = SAME_TYPE
 End
 ```
 
 **Notes**
-- This upgrade is currently not removable, i.e. it will not work like the CostModifierUpgrade module for Tech OilRefinery. It's only suitable as a global upgrade for now
+- This upgrade is now removable and capture-aware (as long as `IsOneShotUpgrade = No`): the bonus goes away with the granting module and follows the object if it's captured by another player, similar to the CostModifierUpgrade module for Tech OilRefinery.
+
+## PropagateUpgradeToContainedUpgrade (New)
+
+An upgrade module that, when triggered, forwards one or more player upgrades onto every object currently contained (garrisoned/loaded) inside this object - so passengers with a matching `UpgradeModule` react as if they had been upgraded directly, without needing the upgrade to be player-wide.
+
+* `UpgradeToPropagate = <Upgrade name> ...` - (One or more upgrade template names to grant to each currently-contained object. Multiple names can be listed.)
+
+**Example**
+```
+Behavior = PropagateUpgradeToContainedUpgrade ModuleTag_01
+  TriggeredBy = Upgrade_NationalismReactorBonus
+  UpgradeToPropagate = Upgrade_Nationalism
+End
+```
 
 ## StealthUpgrade
 
@@ -971,6 +989,10 @@ Added parameter:
 
 * `BridgeHoleAreaPercentage = 100%` - (Percentage of the bridge span that is removed/becomes impassable when the bridge is destroyed. Lets you tune how much of the bridge collapses.)
 
+## ThingTemplate
+
+* `RequiredBridgeHeight = 0` - (Minimum bridge-layer height this object's pathfinding requires to be allowed to cross a bridge. Lets tall units/ships be blocked from bridges that aren't high enough for them, while shorter units can still cross.)
+
 ## BridgeBehavior
 
 Added parameters to push objects on a bridge when it is repaired:
@@ -1075,15 +1097,20 @@ A draw module that renders a single ground decal for its object. Mainly used tog
 ```
 Draw = W3DDecalDraw ModuleTag_Decal
   Texture = <texture name>
-  Style = SHADOW_ALPHA_DECAL   ; SHADOW_DECAL, SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL
+  Style = SHADOW_ALPHA_DECAL   ; SHADOW_ALPHA_DECAL or SHADOW_ADDITIVE_DECAL only - see note below
   Color = R:255 G:255 B:255 A:255
   Opacity = 100%
   SizeX = 1.0       ; world-space size in X
   SizeY = 1.0       ; world-space size in Y
   FadeInTime = 0    ; ms to fade in
   FadeOutTime = 0   ; ms to fade out (use with LifetimeUpdate)
+  RenderAboveWater = DEFAULT   ; DEFAULT, ABOVE or BELOW - see note below
 End
 ```
+
+* `RenderAboveWater = DEFAULT` - (Per-decal override of whether this decal draws above or below the water surface. `DEFAULT` follows the global [`RadiusDecalsAboveWater`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/GameData#radius-decals-above-water) GameData flag; `ABOVE`/`BELOW` force it regardless of the global setting.)
+
+Note: `Style = SHADOW_DECAL` is **not** supported here (it's a real object-shadow type, not a standalone FX decal, and will crash/get coerced to `SHADOW_ALPHA_DECAL`). Only `SHADOW_ALPHA_DECAL` and `SHADOW_ADDITIVE_DECAL` are valid.
 
 # Target Designator
 
@@ -1216,6 +1243,8 @@ Behavior = OrbitalBeamUpdate ModuleTag_OrbitalBeam
   SpecialPowerTemplate = <SpecialPower entry>   ; (via SpecialPowerModule params)
   InitialDelay = 0             ; ms before the sequence starts
   InitialSound = <AudioEvent>
+  InitialFX = <FXList>          ; FX played right at the start of the sequence
+  InitialOCL = <OCL>            ; OCL created right at the start of the sequence
 
   ; --- Charge beams (multiple beams that converge before the final shot) ---
   NumChargeBeams = 1
@@ -1227,6 +1256,8 @@ Behavior = OrbitalBeamUpdate ModuleTag_OrbitalBeam
   ChargeBeamInterpolation = <InterpolationType>   ; how the beams move in
   RandomizeChargeBeamOrder = No
   ChargeBeamStartFX = <FXList>
+  ChargeStartFX = <FXList>      ; FX played when the charge phase begins
+  ChargeStartOCL = <OCL>        ; OCL created when the charge phase begins
   ChargeSound = <AudioEvent>
   ChargeWeapon = <Weapon entry>           ; weapon(s) fired per charge beam (can repeat)
   ChargeBeamParticleSystem = <ParticleSystem> ...       ; particle systems for the charge beam
@@ -1241,7 +1272,8 @@ Behavior = OrbitalBeamUpdate ModuleTag_OrbitalBeam
   FinalBeamName = <LaserName>
   FinalBeamDuration = 0
   FinalWeapon = <Weapon entry>
-  FinalFX = <FXList>
+  FinalFX = <FXList>            ; FX played when the final beam appears
+  FinalOCL = <OCL>              ; OCL created when the final beam appears
 
   HitWaterSurface = No          ; if Yes, beam/effects detonate at the water surface over water
 End

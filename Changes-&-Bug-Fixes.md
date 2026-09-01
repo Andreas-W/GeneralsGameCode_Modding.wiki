@@ -86,3 +86,32 @@ Fixed and added safeguards for `LocomotorWorksWhenDisabled`, so disabled units w
 
 ## Veterancy weapon FX for scatter/secondary projectiles
 Projectiles (`DumbProjectileBehavior`, `FreeFallProjectileBehavior`, `MissileAIUpdate`, `NeutronMissileUpdate`) now snapshot the **launcher's** veterancy level and use it to pick the per-veterancy weapon FX (`VeterancyProjectileExhaust`, `VeterancyFireFX`, `VeterancyProjectileDetonationFX`, `VeterancyFireOCL`, ...). This makes veterancy-based exhaust/FX work correctly for ScatterShot and other secondary weapon effects.
+
+## KINDOF_NO_SELECT now actually works
+Previously a no-op, the `KINDOF_NO_SELECT` KindOf flag now correctly prevents an object from being selected (`Object::isSelectable()`). Any object relying on this flag to be an unselectable helper/decoration now behaves as documented.
+
+## Name lookups are now consistently case-insensitive
+Fixed `NameKeyGenerator::nameToLowercaseKey` to store the canonicalized lowercase string instead of the original-case one. Previously, looking up the same name in different letter casing via the lowercase-key path could allocate separate, non-matching entries. Case variants now always resolve to one canonical entry.
+
+## Fixed ModuleFactory module-ID mismatch in Generals (non-ZH)
+Fixed a `ModuleFactory` ID mismatch caused by earlier W3D module additions, which could have silently misassigned module types in base Generals builds.
+
+## Contain fixes
+* Occupants are now preserved when transferring a garrisoned/contained object to an ally (previously they could be lost).
+* Restored retail-compatible behavior for `Object::m_containedByID` after a prior regression.
+* Tunnel Network passengers can once again exit from any tunnel entrance, not just the one they entered through.
+* Passengers can now exit an immobilized Battle Bus (previously they were stuck inside).
+
+## Fixed re-placing Booby Traps
+StickyBomb-based Booby Traps can be placed on an object that already has one again.
+
+## Fixed diving missiles missing moving targets
+Diving missiles (e.g. MissileAIUpdate variants) now correctly track and hit moving targets instead of frequently missing.
+
+## JetAIUpdate: Airfield loss fixes
+* Aircraft no longer fall to their death if their Airfield is lost/destroyed while they are returning to it.
+* Aircraft no longer land or remain landed at an Airfield that has been destroyed.
+* Helicopter landing position is now saved/restored correctly.
+
+## Removed the 100pt font size cap
+The engine's hardcoded upper limit of 100pt for game fonts has been removed, relevant for UI/HUD mods that want larger text.
