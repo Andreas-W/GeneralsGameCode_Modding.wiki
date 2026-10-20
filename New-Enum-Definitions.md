@@ -32,6 +32,7 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 * `SEISMIC`
 * `RAD_BEAM`
 * `TESLA`
+* `BLACK_HOLE` - (used by [RiftSlowDeathBehavior](Objects-&-Modules#riftslowdeathbehavior-new), no special logic)
 
 ### Functional DamageTypes
 
@@ -40,6 +41,7 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 ## DeathTypes
 
 * `CHRONO`
+* `CRYO`
 * `BLACK_HOLE` - (used by [RiftSlowDeathBehavior](Objects-&-Modules#riftslowdeathbehavior-new))
 
 ## KindOfs
@@ -94,6 +96,7 @@ New radius cursor types were added, usable in `RadiusCursorType =` fields (Weapo
 
 * `JUMPJET` - used for Jumpjet-related abilities
 * `ATTACK_DAMAGE_AREA2`, `ATTACK_DAMAGE_AREA3`, `ATTACK_DAMAGE_AREA4` - extra tiers alongside the vanilla `ATTACK_DAMAGE_AREA`, for weapons/powers that need more than one distinctly-styled damage-area cursor.
+* `NEUTRON_BOMB`, `RIFT_GENERATOR` - superweapon target cursors.
 
 ## Locomotor Sets
 

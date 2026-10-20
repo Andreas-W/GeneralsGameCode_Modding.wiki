@@ -590,6 +590,87 @@ End
 This adds no additional effects, but makes the unit skip default BattlePlan effects (and paralyze) initially, and applies them only after the upgrade.
 Note: For this to work, the unit needs to be inlcuded in the BattlePlan's valid KindOfs, even though the intention is to not give them the battlePlan effects by default.
 
+## AllBattlePlansUpdate (New)
+
+Grants the controlling player the army bonuses of **all three** battle plans (Bombardment, Hold the Line, Search & Destroy) while its object exists. It counts as an additional battle plan source next to the Strategy Centers, so the plan a Strategy Center runs, plan switching and the building-only plan effects are not touched. When the object is deleted the bonuses are removed again; if it is captured they move to the new owner.
+
+```
+Behavior = AllBattlePlansUpdate ModuleTag_AllPlans
+  StrategyCenterTemplate = AmericaStrategyCenter   ; object whose BattlePlanUpdate provides the bonus values and member KindOfs
+End
+```
+
+The bonus values (Hold the Line armor scalar, Search & Destroy sight scalar) and the valid/invalid member KindOfs are read from the `BattlePlanUpdate` of `StrategyCenterTemplate`, so they match the permanent plans exactly. Units with a `BattlePlanBonusBehavior` get their custom effects as usual.
+
+Intended use: an `OCLSpecialPower` spawns an invisible marker object with this module and a `DeletionUpdate` for the duration. The special power enum `SPECIAL_ALL_BATTLE_PLANS` (behaves like the no-target CIA Intelligence power) is meant for the power. The marker can carry a second, never-fired power with `SPECIAL_ALL_BATTLE_PLANS_ACTIVE` that only shows the owner the remaining time (`PublicTimer` + `OwnerOnlyTimer` + `FlashingTimer`, see [SpecialPowers](SpecialPowers#new-parser-fields)).
+
+Example marker object (the power that creates it is a normal `OCLSpecialPower` with `Enum = SPECIAL_ALL_BATTLE_PLANS`):
+```
+Object SupW_StrategicEscalationMarker
+  ; no Draw module, invisible
+  EditorSorting = SYSTEM
+  KindOf = IMMOBILE NO_COLLIDE UNATTACKABLE NO_SELECT INERT
+  Body = InactiveBody ModuleTag_01
+  End
+  Behavior = AllBattlePlansUpdate ModuleTag_02
+    StrategyCenterTemplate = SupW_AmericaStrategyCenter
+  End
+  Behavior = DeletionUpdate ModuleTag_03     ; power duration
+    MinLifetime = 60000
+    MaxLifetime = 60000
+  End
+  Behavior = OCLSpecialPower ModuleTag_04    ; never fired, only shows the remaining duration to the owner
+    SpecialPowerTemplate = SupW_SpecialPowerStrategicEscalationActive
+  End
+End
+
+SpecialPower SupW_SpecialPowerStrategicEscalationActive
+  Enum = SPECIAL_ALL_BATTLE_PLANS_ACTIVE
+  ReloadTime = 60000      ; = marker lifetime
+  PublicTimer = Yes
+  OwnerOnlyTimer = Yes
+  FlashingTimer = Yes
+  ShortcutPower = No
+End
+```
+
+## PointDefenseLaserUpdate
+
+Can now be switched on by an upgrade. Without `TriggeredBy` it is always active, as before.
+
+```
+Behavior = PointDefenseLaserUpdate ModuleTag_PDL
+  ; ... existing parameters ...
+  ; Generic Upgrade parameters:
+  TriggeredBy = <Upgrade entry>
+  ConflictsWith = <Upgrade entry>
+  RequiresAllTriggers = No
+  ; ---
+  StartsActive = No   ; active from the start even with TriggeredBy
+End
+```
+
+Removing the trigger upgrade switches the laser off again.
+
+## StealthDetectorUpdate
+
+Can now be switched on by an upgrade, and limited to playable owners. Without `TriggeredBy` it is always active, as before.
+
+```
+Behavior = StealthDetectorUpdate ModuleTag_SD
+  ; ... existing parameters ...
+  ; Generic Upgrade parameters:
+  TriggeredBy = <Upgrade entry>
+  ConflictsWith = <Upgrade entry>
+  RequiresAllTriggers = No
+  ; ---
+  StartsActive = No          ; active from the start even with TriggeredBy
+  RequiresPlayerOwner = No   ; if Yes, inactive while owned by a non-playable side (neutral, civilian), e.g. a tech building that only detects once captured
+End
+```
+
+Removing the trigger upgrade switches the detector off again. `InitiallyDisabled` and the battle plan switch still work on top of this.
+
 ## WeaponBonusUpdate
 
 Added Parameters:
@@ -1196,18 +1277,22 @@ A set of features to smoothly blend between animations and trigger frame-accurat
 
 * `FXEvent = <frame> <boneName> <FXList>` - (Per ConditionState; plays the given FXList at the given bone when the animation playback crosses the given frame number. Can be added multiple times. Lets you trigger effects at exact animation frames, e.g. footstep dust or muzzle smoke.)
 
-## AnimationSteeringUpdate (New)
+## AnimationSteeringUpdate
 
-A client update that drives steering/lean animations based on the unit's turning.
+Existing (retail) behavior module that plays steering animations from the unit's turning, as used by the GLA Combat Cycle. When the unit starts turning it sets `CENTER_TO_LEFT` / `CENTER_TO_RIGHT`; when it stops, it switches to `LEFT_TO_CENTER` / `RIGHT_TO_CENTER` and clears that once the unit drives straight. New parameters were added to the retail `MinTransitionTime`.
 
 ```
-ClientUpdate = AnimationSteeringUpdate ModuleTag_AnimSteer
-  MinAngle = 0           ; minimum turn angle (degrees) before a steering animation is used
-  SkipCenteringAnims = No   ; if Yes, do not play the "return to center" animations
-  BackwardsCondition = No   ; if Yes, set the MOVING_BACKWARDS condition state while the unit drives in reverse
-  BackwardsTurnAnims = No   ; if Yes, keep playing the turn animations while reversing (otherwise they are suppressed)
+Behavior = AnimationSteeringUpdate ModuleTag_AnimSteer
+  MinTransitionTime = 0     ; (retail) minimum time in ms between two steering state changes
+  MinAngle = 0              ; (new) degrees; don't start a turn animation while the AI's goal is less than this far off the nose
+  SkipCenteringAnims = No   ; (new) if Yes, only CENTER_TO_LEFT / CENTER_TO_RIGHT are used; they are cleared directly when the turn ends, without LEFT_TO_CENTER / RIGHT_TO_CENTER
+  BackwardsCondition = No   ; (new) if Yes, set the MOVING_BACKWARDS condition state while the unit drives in reverse
+  BackwardsTurnAnims = No   ; (new) if Yes, keep playing the turn animations while reversing (otherwise they are suppressed)
 End
 ```
+
+Notes:
+* `MinAngle` uses the AI's current goal object or goal position. It only prevents a turn animation from starting; a running one finishes as usual. 0 = off (retail behavior).
 
 Notes on reversing (`BackwardsCondition = Yes`):
 * `MOVING_BACKWARDS` follows the actual movement (the unit's speed is backwards), with a little hysteresis so it doesn't flicker on small nudges.
@@ -1481,7 +1566,9 @@ Behavior = RiftSlowDeathBehavior ModuleTag_Rift
   HugeVehiclePullScalar = 1.0   ; suction multiplier for KINDOF_HUGE_VEHICLE
 
   ; --- Damage (everything within Radius, pullable or not) ---
-  DamagePerSecond = 0.0         ; at full strength
+  DamagePerSecond = 0.0         ; at full strength (inside MaximumDamageRadius)
+  MaximumDamageRadius = 0.0     ; 2D distance within which the full DamagePerSecond applies
+  OuterDamagePerSecond = -1     ; damage per second at Radius, linear falloff from MaximumDamageRadius; negative = no falloff
   DamageInterval = 1000         ; ms between damage ticks
   DamageType = EXPLOSION
   DeathType = NORMAL            ; death type of the continuous damage
@@ -1514,8 +1601,10 @@ End
 Notes:
 * Never pulled (they only take damage): `IMMOBILE`, `STRUCTURE`, `BRIDGE`, `BRIDGE_TOWER`, the new `IMMUNE_TO_PULL` KindOf, contained passengers, invulnerable objects and objects with `ImmortalBody` / `HighlanderBody`.
 * Aircraft whose locomotor has `LocomotorWorksWhenDisabled` are steered through their own locomotor; everything else is taken over by physics (disabled as in freefall while held).
-* Only the first object a `StructureDebrisOCL` creates can be grabbed, so use `Count = 1` in that OCL and `StructureDebrisCount` for more pieces. Debris is destroyed at the event horizon.
-* A new DeathType `BLACK_HOLE` is available for `ConsumeDeathType` and matching die modules.
+* Only the first object a `StructureDebrisOCL` creates can be grabbed, so use `Count = 1` in that OCL and `StructureDebrisCount` for more pieces. Debris is destroyed at the event horizon. Structures that can't be destroyed (indestructible, `ImmortalBody`, `HighlanderBody`) never spawn debris.
+* Victims consumed at the event horizon stay held until they are destroyed, so a death that plays out over time (e.g. a shrinking `ChronoDeathBehavior`) happens inside the singularity instead of dropping to the ground.
+* A new DamageType and DeathType `BLACK_HOLE` are available for `DamageType` / `ConsumeDeathType` and matching armor and die modules.
+* Rift generator superweapons can use the special power enum `SPECIAL_RIFT_GENERATOR`, the radius cursor `RIFT_GENERATOR` and the `*_RIFT_GENERATOR` EVA events (see [SpecialPowers](SpecialPowers)).
 
 # Misc Improvements
 
@@ -1527,6 +1616,7 @@ Syntax: `ObjectExtend NewObject ObjectToInheritFrom`
 Use `RemoveModule ModuleTag_xx` to remove a module inherited from the parent.  
 WeaponSet and ArmorSet are inherited, but if you define another one in the child, the inherited sets are removed.  
 If the parent has multiple WeaponSets all will be removed from the child if the child defines one. 
+`Prerequisites` work the same way: they are inherited, but a `Prerequisites` block in the child replaces the inherited ones instead of adding to them.
 
 Examples:  
 ```

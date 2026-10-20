@@ -12,7 +12,7 @@ Notes:
 * Defaults match the values the hardcoded backwards-movement logic used before these were configurable.
 * A global override exists in GameData: [`ReverseMoveIgnoreAngleThreshold`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/GameData#reverse-movement).
 * AIUpdate can use reversing to stay out of a weapon's minimum range: [`MinRangeRetreatStraight` / `AimByReversing`](Objects-&-Modules#minimum-range-handling-reversing).
-* `AnimationSteeringUpdate` can set the `MOVING_BACKWARDS` condition state while reversing: [`BackwardsCondition`](Objects-&-Modules#animationsteeringupdate-new).
+* `AnimationSteeringUpdate` can set the `MOVING_BACKWARDS` condition state while reversing: [`BackwardsCondition`](Objects-&-Modules#animationsteeringupdate).
 
 ## Turning without pivoting
 

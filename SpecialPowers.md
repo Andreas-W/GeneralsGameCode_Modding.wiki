@@ -8,6 +8,9 @@
 * SPECIAL_PUNISHER_CANNON
 * SPECIAL_CHEMICAL_MISSILE
 * SPECIAL_CHRONOSPHERE
+* SPECIAL_RIFT_GENERATOR
+* SPECIAL_ALL_BATTLE_PLANS - behaves like the no-target CIA Intelligence power; meant for [AllBattlePlansUpdate](Objects-&-Modules#allbattleplansupdate-new)
+* SPECIAL_ALL_BATTLE_PLANS_ACTIVE - display-only power for the remaining time of the above
 
 ## New Parser Fields:
 `BehaviorEnum = <OTHER ENUM>`  
@@ -22,7 +25,13 @@ Used to set how a new SpecialPower behaves, new enums will be like "SPECIAL_NEUT
 `EvaReadyOwn = <Name of eva event>`  
 `EvaReadyAlly = <Name of eva event>`  
 `EvaReadyEnemy = <Name of eva event>`  
-These allow to specify eva events for a special power. When not set, vanilla special power still have their hardcoded events. 
+These allow to specify eva events for a special power. When not set, vanilla special power still have their hardcoded events. When set, only the given event plays (the hardcoded detected/launched events of the vanilla superweapons are no longer played in addition).
+
+`OwnerOnlyTimer = No`  
+Used with `PublicTimer = Yes`: the countdown is shown only to the player who owns the power. Such a timer is also shown for objects that are not structures, e.g. a helper object that shows its owner how long a temporary effect still lasts. Default = No.
+
+`FlashingTimer = No`  
+Used with `PublicTimer = Yes`: the countdown is drawn like a ready timer (ready font, flashing) the whole time, e.g. while an effect is active. Default = No.
 
 `Cost = 0`  
 Optional credits cost to activate the special power. When set (> 0), the player must have enough money, and the cost is deducted when the power is fired. The command button is disabled/greyed out when the player cannot afford it, and the cost is shown in the button tooltip. Default = 0 (free).
@@ -143,6 +152,16 @@ Added CommandButton parameters to let a special power be aimed at **multiple tar
 * SUPERWEAPONREADY_OWN_CHRONOSPHERE
 * SUPERWEAPONREADY_ALLY_CHRONOSPHERE
 * SUPERWEAPONREADY_ENEMY_CHRONOSPHERE
+
+* SUPERWEAPONDETECTED_OWN_RIFT_GENERATOR
+* SUPERWEAPONDETECTED_ALLY_RIFT_GENERATOR
+* SUPERWEAPONDETECTED_ENEMY_RIFT_GENERATOR
+* SUPERWEAPONLAUNCHED_OWN_RIFT_GENERATOR
+* SUPERWEAPONLAUNCHED_ALLY_RIFT_GENERATOR
+* SUPERWEAPONLAUNCHED_ENEMY_RIFT_GENERATOR
+* SUPERWEAPONREADY_OWN_RIFT_GENERATOR
+* SUPERWEAPONREADY_ALLY_RIFT_GENERATOR
+* SUPERWEAPONREADY_ENEMY_RIFT_GENERATOR
 
 # New SpecialPower "Kodiak"
 based on spectre gunship, a unit with multiple turrets and a primary weapon are fired in the target area
