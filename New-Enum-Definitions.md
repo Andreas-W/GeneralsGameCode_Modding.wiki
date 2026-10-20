@@ -32,11 +32,17 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 * `SEISMIC`
 * `RAD_BEAM`
 * `TESLA`
+* `JET_TORPEDO`
+* `ANTI_SHIP`
+* `CRYO`
 * `BLACK_HOLE` - (used by [RiftSlowDeathBehavior](Objects-&-Modules#riftslowdeathbehavior-new), no special logic)
 
 ### Functional DamageTypes
 
 * `CHRONO_GUN` - Disables units and removes them after a health treshold is reached. Uses parameters from GameData. TODO: detailed tutorial
+* `CHRONO_UNRESISTABLE` - Used internally for units recovering from `CHRONO_GUN` damage. Ignores armor and damage scalars. Not meant for weapons.
+* `TORPEDO` - A weapon with this damage type cannot target units that are not over water.
+* `ANTI_TORPEDO` - Meant for weapons that destroy torpedoes. Currently has no hardcoded logic, so it behaves like a generic type.
 
 ## DeathTypes
 
