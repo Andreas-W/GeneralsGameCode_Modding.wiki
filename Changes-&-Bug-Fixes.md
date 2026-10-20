@@ -115,3 +115,20 @@ Diving missiles (e.g. MissileAIUpdate variants) now correctly track and hit movi
 
 ## Removed the 100pt font size cap
 The engine's hardcoded upper limit of 100pt for game fonts has been removed, relevant for UI/HUD mods that want larger text.
+
+## Bridge fixes
+Found while adding [destroyable road bridges](Objects-&-Modules#destroyable-road-bridges):
+* Destroyed bridges no longer block shots and effects. Explosions and OCL spawns were placed on the deck plane of a bridge that no longer existed, and projectiles (`DumbProjectileBehavior`, `MissileAIUpdate`) flying through the plane of a wrecked deck detonated on it.
+* A destroyed bridge (or an open drawbridge) without `BridgeHoleAreaPercentage` now counts as having lost its whole deck. Before, it was still reported as intact.
+* A destroyed bridge's collision box is collapsed, so the wreck no longer catches area damage and range checks. It is restored on repair, and a repaired bridge gets its collisions back.
+* The bridge is punched open on death whether or not it is `Restoreable`.
+* `Bridge` blocks in Roads.ini now inherit `RadarColor` and `BridgeHoleAreaPercentage` from `DefaultBridge`. Before, a block without `RadarColor` drew black on the radar.
+
+## RequiredBridgeHeight rounds up
+`RequiredBridgeHeight` (explicit or derived from the object's geometry height) is now rounded up to the next 10 world units instead of down, so e.g. a 12 unit tall object no longer passes under a 10 unit gap. Some objects that used to fit under a bridge may now be blocked. The clearance under a bridge is also reduced by the new `BridgeDeckHeight` (default 0).
+
+## Fixed multi-target special powers
+Special powers with `NumberOfTargets` > 1 (see [Multi-Target Special Powers](SpecialPowers#multi-target-special-powers)) lost their pending command after the first click, so the remaining targets (or a right-click cancel) could not be placed.
+
+## OverlordContain: rider positions match the drawn bones
+Riders of an `OverlordContain` are now positioned in the logic on the bone of their own slot (`FIREPOINT01`, `FIREPOINT02`, ..., see `AddOnBoneName`), the same bone their draw module attaches to. Before, with several riders, turret aiming and projectile launch positions were calculated from a different mount than the one drawn.
