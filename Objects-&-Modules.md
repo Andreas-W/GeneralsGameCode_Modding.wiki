@@ -48,6 +48,24 @@ New experimental parameter:
 When a unit turns to attack, it will attempt to turn to this angle. If mirrored is enable it can also use the same angle +180°. Possibly useful for battleship setups with multiple turrets. Only works for locomotors that can turn in place (minTurnSpeed = 0)
 Note: this is NOT needed for limited turret angles (See below). Units will follow the actual turret angles when trying to attack.
 
+### Minimum range handling (reversing)
+New parameters for vehicles with a weapon `MinimumAttackRange`, mainly slow-turning units without a turret (e.g. artillery). They use the locomotor's reverse movement, so the locomotor needs `CanMoveBackwards = Yes` (see [Locomotor](Locomotor#reverse-backwards-movement)).
+
+* `MinRangeRetreatStraight = No` - (When the unit is inside its weapon's minimum range, it backs off straight away from the target, just far enough to get back into range (min range + one pathfind cell). Without it the pathfinder picks the nearest valid cell, often to the side, which is a long arc for slow-turning vehicles and leaves them facing the wrong way. Falls back to normal attack pathfinding if the straight spot is blocked. Ground units only.)
+* `AimByReversing = No` - (Units without a turret that have to turn to aim: if the target is in front and a forward turn would carry the unit into its minimum range, it turns by backing up instead. Once it started reversing it keeps reversing until aligned. Not used if turning would take the unit out of its maximum range.)
+* `AimByReversingMaxAngle = 90` - (Only reverse to aim if the target is at most this many degrees off the nose.)
+* `AimByReversingMargin = 10.0` - (Safety margin, in world units, added to the minimum range in the "would a forward turn get too close" test.)
+* `AimByReversingTurnFactor = 1.0` - (Scales the estimate of how much closer a forward turn brings the unit (turn radius × sin(angle)). Raise it if units still drive into their minimum range while turning, lower it if they reverse too eagerly.)
+
+```
+Behavior = AIUpdateInterface ModuleTag_AI
+  ...
+  MinRangeRetreatStraight = Yes
+  AimByReversing = Yes
+  AimByReversingMaxAngle = 90
+End
+```
+
 ### Turret
 New paramters for Turret or AltTurret entries
 * `MinTurretAngle = 0` - Minimum angle the turret is allowed to turn
@@ -241,6 +259,11 @@ New parameters:
 
 * `DynamicHeightMinScale = 1.0` - (Scales the projectile's arc height based on the distance to the target. At maximum weapon range the full arc height is used; the closer the target, the more the height is scaled down towards this value. `1.0` = no scaling (default). Useful so short-range shots don't arc as high, e.g. for torpedoes/arcing guns.)
 * `DynamicHeightMinRange = 1.0` - (The target distance at/below which `DynamicHeightMinScale` is fully reached. The height scale interpolates between this range and the weapon's max range.)
+* `LinearFlightPath = No` - (If Yes, the projectile flies a straight line from launch point to target at constant speed instead of the Bezier arc. The arc parameters (`FirstHeight`, `SecondHeight`, `FirstPercentIndent`, ...) are ignored.)
+* `KillSelfDelay = 0` - (Time in ms the projectile lingers at the impact point after detonating before it dies. During that time it is hidden, frozen in place and has no collisions, but its exhaust and model-condition particle systems keep emitting, so trails can catch up instead of being cut off. The detonation weapon still fires immediately; only the death (and its die modules) is delayed. 0 = die immediately (old behavior).)
+
+Notes:
+* Lingering projectiles are ignored by `PointDefenseLaserUpdate` and no longer trigger `ScatterShotUpdate`.
 
 ## FreeFallProjectileBehavior
 New type of projectile module that mimics the behavior of Bombs dropped by genpowers.
@@ -523,6 +546,7 @@ Behavior = BattlePlanBonusBehavior ModuleTag_BPB
   WeaponBonus = <BATTLE_PLAN_NAME> <WEAPON_BONUS_NAME>  ; Grant this weaponbonus while this battleplan is active
   ArmorDamageScalar = <BATTLE_PLAN_NAME> 1.0   ; Set damage reduction while this battleplan is active
   SightRangeScalar = <BATTLE_PLAN_NAME> 1.0  ; Set a sight range bonus while this battleplan is active
+  MovementSpeedScalar = <BATTLE_PLAN_NAME> 1.0  ; Multiply movement speed while this battleplan is active (kept across locomotor set changes)
   StatusToSet = <BATTLE_PLAN_NAME> <STATUS_TYPE>   ; Set this status when enabling this battle plan. Clear it on battle plan removal
   StatusToClear = <BATTLE_PLAN_NAME> <STATUS_TYPE>  ; Clear this status when enabling this battle plan. Set it on battle plan removal
 End
@@ -989,15 +1013,108 @@ Added parameter:
 
 * `BridgeHoleAreaPercentage = 100%` - (Percentage of the bridge span that is removed/becomes impassable when the bridge is destroyed. Lets you tune how much of the bridge collapses.)
 
+### Destroyable road bridges
+
+Road bridges (the procedural bridges placed with the bridge tool in WorldBuilder, drawn from `BridgeModelName`) can now be destroyed and rebuilt like landmark bridges. Before, they were always indestructible and had no towers.
+
+* `Destroyable = No` - (If Yes, the bridge can be damaged and destroyed. It is owned by the neutral player and gets the 4 targetable towers from `TowerObjectNameFromLeft/FromRight/ToLeft/ToRight`, which a Dozer/Worker can use to rebuild it (if the span object's `BridgeBehavior` has `Restoreable = Yes`). The deck model switches to `BridgeModelNameDamaged` / `ReallyDamaged` / `Broken` with the span object's damage state.)
+* `BridgeObjectName = GenericBridge` - (Object template that represents the bridge span in the logic. For a destroyable bridge this object needs a body, armor and `BridgeBehavior`, and `KindOf` should include `BRIDGE`. Its geometry is a placeholder: at runtime the box is resized to the bridge (half span length × half bridge width) so area weapons aimed at the deck hit it, and it collapses to nothing while the bridge is destroyed. Leave out to use `GenericBridge` as before.)
+* `BridgeDeckHeight = 0.0` - (Thickness of the deck (and girders/arches) below the driving surface. It is subtracted from the clearance under the bridge, so units that need clearance (see `RequiredBridgeHeight` below) have to fit below the bottom of the deck, not the road surface. Applies to all bridge types.)
+
+The sectional deck has no skeleton, so it cannot play a model animation. These parameters drive a procedural collapse instead: span sections fold toward the middle and drop. All default to 0, which keeps the old instant model swap.
+
+* `BridgeCollapseDuration = 0` - (Time in ms the collapse animation runs. The broken model is swapped in when it ends. 0 = no animation.)
+* `BridgeCollapseDrop = 0.0` - (World units a fully collapsed section falls.)
+* `BridgeCollapseTilt = 0` - (Degrees a fully collapsed section folds by. The two halves fold toward each other, hinging at the end nearest their bank.)
+* `BridgeCollapseStagger = 0%` - (Part of the duration spent rippling out from mid span: sections in the middle start falling immediately, those near the banks start up to this much later. Capped at 90%.)
+* `BridgeRebuildDuration = 0` - (Time in ms of the rebuild animation, the collapse played backwards when the bridge goes from rubble back to healthy. 0 = no animation.)
+* `BridgeCollapseSingleSpanRoll = 0` - (A bridge short enough to be a single span section has nothing to fold against, so it banks sideways by this many degrees instead. The sign picks the side.)
+* `BridgeCollapseSingleSpanDrop = 0.0` - (World units a single-span deck sinks. 0 = use `BridgeCollapseDrop`.)
+
+Notes:
+* A `Bridge` block that leaves out `RadarColor` or `BridgeHoleAreaPercentage`, or any of the new fields, now takes them from `DefaultBridge`, like the other fields.
+
+Example (Roads.ini):
+```
+Bridge IndustrialDestroyable
+  BridgeScale                    = 0.85
+  BridgeModelName                = CBBridgeIn
+  Texture                        = CBBridgeIn.tga
+  BridgeModelNameDamaged         = CBBridgeIn_d
+  TextureDamaged                 = CBBridgeIn_d.tga
+  BridgeModelNameReallyDamaged   = CBBridgeIn_e
+  TextureReallyDamaged           = CBBridgeIn_e.tga
+  BridgeModelNameBroken          = CBBridgeIn_r
+  TextureBroken                  = CBBridgeIn_r.tga
+  TowerObjectNameFromLeft        = DestructibleBridgeTowerConcreteLeft01
+  TowerObjectNameFromRight       = DestructibleBridgeTowerConcreteLeft02
+  TowerObjectNameToLeft          = DestructibleBridgeTowerConcreteRight01
+  TowerObjectNameToRight         = DestructibleBridgeTowerConcreteRight02
+  ScaffoldObjectName             = BridgeScaffold01
+  ScaffoldSupportObjectName      = BridgeScaffoldSupport01
+  Destroyable                    = Yes
+  BridgeObjectName               = GenericBridgeDestructible
+  BridgeDeckHeight               = 5.0
+  BridgeCollapseDuration         = 1200
+  BridgeCollapseDrop             = 22
+  BridgeCollapseTilt             = 25
+  BridgeCollapseStagger          = 60%
+  BridgeCollapseSingleSpanRoll   = 20
+  BridgeRebuildDuration          = 1500
+End
+```
+
+Span object for it:
+```
+Object GenericBridgeDestructible
+  Draw = W3DDefaultDraw ModuleTag_Draw
+    ; nothing -- the bridge system draws the span
+  End
+  EditorSorting = SYSTEM
+  ArmorSet
+    Conditions = None
+    Armor = StructureArmor
+    DamageFX = StructureDamageFXNoShake
+  End
+  RadarPriority = NOT_ON_RADAR
+  KindOf = STRUCTURE IMMOBILE BRIDGE
+  Body = StructureBody ModuleTag_Body
+    MaxHealth = 4000.0
+    InitialHealth = 4000.0
+  End
+  Behavior = BridgeBehavior ModuleTag_Bridge
+    LateralScaffoldSpeed = 100.0
+    VerticalScaffoldSpeed = 70.0
+    BridgeDieFX = FX:FX_RailroadBridgeCollapse Delay:0   SpanFraction:0.5
+    BridgeDieFX = FX:FX_RailroadBridgeCollapse Delay:250 SpanFraction:0.3
+    BridgeDieFX = FX:FX_RailroadBridgeCollapse Delay:250 SpanFraction:0.7
+    Restoreable = Yes
+    RepairPushDuration = 1500
+    RepairPushForce = 150
+  End
+  Geometry = BOX
+  GeometryMajorRadius = 1.0   ; overwritten at runtime (half span length)
+  GeometryMinorRadius = 1.0   ; overwritten at runtime (half bridge width)
+  GeometryHeight = 12.0
+  GeometryIsSmall = No
+  Shadow = NONE
+End
+```
+
 ## ThingTemplate
 
 * `RequiredBridgeHeight = 0` - (Minimum bridge-layer height this object's pathfinding requires to be allowed to cross a bridge. Lets tall units/ships be blocked from bridges that aren't high enough for them, while shorter units can still cross.)
+  - Clearance is stored in steps of 10 world units; the requirement is rounded **up** to the next step (e.g. 12 needs 20), so an object is never let through a gap it does not fit under. The clearance is measured to the bottom of the deck (`BridgeDeckHeight`).
 
 ## BridgeBehavior
 
 Added parameters to push objects on a bridge when it is repaired:
 * `RepairPushDuration = 0` - (Duration in ms over which objects standing on the bridge are pushed up when the bridge is repaired/restored.)
 * `RepairPushForce = 0` - (Acceleration applied to objects on the bridge while it is being repaired.)
+
+`BridgeDieFX` / `BridgeDieOCL` accept a new optional location label:
+* `BridgeDieFX = FX:<FXList> Delay:<ms> [Bone:<bone>] [SpanFraction:<0..1>]`
+* `SpanFraction` places the effect along the bridge centreline: 0 = the 'from' bank, 1 = the 'to' bank. FX are oriented along the span. Meant for road bridges, whose span object has no model and so no bones. `Bone` takes priority if both are given; with neither, a random spot on the deck is used as before.
 
 ## DrawBridgeUpdate (New) / DrawBridgeTowerUpdate (New)
 
@@ -1087,8 +1204,14 @@ A client update that drives steering/lean animations based on the unit's turning
 ClientUpdate = AnimationSteeringUpdate ModuleTag_AnimSteer
   MinAngle = 0           ; minimum turn angle (degrees) before a steering animation is used
   SkipCenteringAnims = No   ; if Yes, do not play the "return to center" animations
+  BackwardsCondition = No   ; if Yes, set the MOVING_BACKWARDS condition state while the unit drives in reverse
+  BackwardsTurnAnims = No   ; if Yes, keep playing the turn animations while reversing (otherwise they are suppressed)
 End
 ```
+
+Notes on reversing (`BackwardsCondition = Yes`):
+* `MOVING_BACKWARDS` follows the actual movement (the unit's speed is backwards), with a little hysteresis so it doesn't flicker on small nudges.
+* Without `BackwardsTurnAnims`, the turn conditions (`CENTER_TO_LEFT`, `CENTER_TO_RIGHT`, `LEFT_TO_CENTER`, `RIGHT_TO_CENTER`) are cleared while reversing. With it, `MinAngle` is measured against the unit's rear.
 
 ## W3DDecalDraw (New)
 
@@ -1150,6 +1273,9 @@ An upgrade module that applies "crate"-style effects (salvage weapon/armor upgra
 # Multiple Portable Structures (Overlord contain)
 
 `OverlordContain` (and Overlord-style contain redirection) now allows holding multiple add-ons at once, as long as they are `KINDOF_PORTABLE_STRUCTURE`. Objects with this KindOf are always added directly to the Overlord's own contain list (rather than being redirected to a single passenger), so several portable structures can be mounted on the same carrier. See also [MultiAddOnContain](#multiaddoncontain-new).
+
+New `OverlordContain` parameter:
+* `AddOnBoneName = FIREPOINT` - (Bone prefix the riders sit on. Rider N (in contain order) is placed at `<AddOnBoneName><NN>` (e.g. `FIREPOINT01`, `FIREPOINT02`), falling back to the bone without number, then to the container's own position. Must match the riders' `AttachToBoneInContainer`, so the logic position (turret aiming, projectile launch) matches where the rider is drawn. With `PassengersInTurret = Yes` the bones are looked up on the main turret.)
 
 # Water Genpower Support
 
@@ -1319,6 +1445,77 @@ Behavior = MultiLocationSpecialPowerUpdate ModuleTag_MultiLoc
   UpgradeOCL = <Upgrade> <OCL>   ; optional per-upgrade OCL override (can repeat)
 End
 ```
+
+## RiftSlowDeathBehavior (New)
+
+A slow death behavior that turns its object into a gravity well ("rift" / black hole). Put it on a helper object (e.g. created by an OCL) and let it die right away (e.g. `LifetimeUpdate` with a 1 ms lifetime): when the slow death starts, the rift locks in its position `LiftHeight` above the ground and runs through its phases. Everything pullable within `Radius` is lifted, spun and sucked toward the center; things reaching `EventHorizonRadius` are consumed. At the end the rift collapses with an outward blast.
+
+Phases: **charge** (`InitialDelay`, FX only, nothing is pulled), **ramp-up** (`RampupTime`, strength 0 → 1), **main** (`MainDuration`, full strength), **fade-out** (`FadeOutTime`, strength 1 → 0), then **collapse**. Strength scales suction and damage. Suction also falls off linearly from the center to `Radius`.
+
+It extends `SlowDeathBehavior`, so all its parameters (`DestructionDelay`, `DeathTypes`, `FX`/`OCL` phases, ...) work too. `DestructionDelay` must be at least the sum of the four phase times, or the rift is cut off.
+
+```
+Behavior = RiftSlowDeathBehavior ModuleTag_Rift
+  DestructionDelay = 16050      ; >= sum of the phases below
+
+  ; --- Phases (ms) ---
+  InitialDelay = 0              ; charge phase, FXCharge only
+  RampupTime = 0                ; strength climbs 0 -> 1
+  MainDuration = 0              ; full strength
+  FadeOutTime = 0               ; strength falls 1 -> 0, then the rift collapses
+
+  ; --- Shape ---
+  Radius = 0.0                  ; 2D radius of the effect (the circle on the ground)
+  EventHorizonRadius = 0.0      ; victims closer than this (3D) are killed with ConsumeDeathType; 0 = off
+  LiftHeight = 100.0            ; height of the rift center above the ground
+
+  ; --- Suction ---
+  PullAcceleration = 0.0        ; inward acceleration, dist/sec^2
+  SwirlFactor = 0.0             ; bends the pull sideways: 0 = falls straight in, ~1 = orbits
+  PullDamping = 12%             ; velocity bled off per frame; terminal speed is about PullAcceleration / PullDamping
+  LiftAcceleration = 0.0        ; vertical acceleration toward the rift plane, dist/sec^2
+  MaxPullSpeed = 0.0            ; speed cap for held victims, dist/sec; 0 = no cap
+  InitialLiftVelocity = 0.0     ; upward kick on capture, dist/sec
+  CancelGravity = Yes           ; cancel world gravity while a victim is held
+  SpinRate = 0                  ; tumble, deg/sec
+  HugeVehiclePullScalar = 1.0   ; suction multiplier for KINDOF_HUGE_VEHICLE
+
+  ; --- Damage (everything within Radius, pullable or not) ---
+  DamagePerSecond = 0.0         ; at full strength
+  DamageInterval = 1000         ; ms between damage ticks
+  DamageType = EXPLOSION
+  DeathType = NORMAL            ; death type of the continuous damage
+  ConsumeDeathType = EXPLODED   ; death type at the event horizon, and for damage kills within ConsumeDeathRadius
+  ConsumeDeathRadius = 0.0      ; victims killed within this distance keep falling in until they are destroyed
+
+  ; --- Collapse ---
+  FinalPushForce = 0.0          ; shockwave over the whole Radius at the collapse; 0 = none
+  FinalPushSpeed = 0.0          ; outward throw for victims still held, dist/sec
+  FinalPushDeathType = SPLATTED
+
+  ; --- Filters ---
+  PullKindOf = <KindOf list>    ; if set, only these kinds are pulled
+  NoPullKindOf = PROJECTILE SMALL_MISSILE BALLISTIC_MISSILE INERT DRAWABLE_ONLY OPTIMIZED_TREE MINE  ; (default) never pulled
+
+  ; --- Effects ---
+  FXCharge = <FXList>           ; at activation
+  FXMain = <FXList>             ; at the start of the ramp-up
+  FXFinal = <FXList>            ; at the collapse
+  FXConsume = <FXList>          ; on each victim crossing the event horizon
+  OCLConsume = <OCL>            ; on each victim crossing the event horizon
+
+  ; --- Structure debris ---
+  StructureDebrisOCL = <OCL>    ; fired at a random spot on a damaged structure; the created object is pulled in
+  StructureDebrisChance = 100%  ; per damaged structure per damage tick
+  StructureDebrisCount = 1      ; how often the OCL fires per spawn, each at its own spot
+End
+```
+
+Notes:
+* Never pulled (they only take damage): `IMMOBILE`, `STRUCTURE`, `BRIDGE`, `BRIDGE_TOWER`, the new `IMMUNE_TO_PULL` KindOf, contained passengers, invulnerable objects and objects with `ImmortalBody` / `HighlanderBody`.
+* Aircraft whose locomotor has `LocomotorWorksWhenDisabled` are steered through their own locomotor; everything else is taken over by physics (disabled as in freefall while held).
+* Only the first object a `StructureDebrisOCL` creates can be grabbed, so use `Count = 1` in that OCL and `StructureDebrisCount` for more pieces. Debris is destroyed at the event horizon.
+* A new DeathType `BLACK_HOLE` is available for `ConsumeDeathType` and matching die modules.
 
 # Misc Improvements
 

@@ -171,6 +171,8 @@ Example Code in the gunship unit:
     GunshipOrbitRadius = 400 ;radius from target point at where to go in attack mode
     AreaDecalRadius = 250 ; radius of the AttackAreaDecal, independent of AttackAreaRadius
     MainTurrets = 2 ; how many turrets are main, should have at least one, must be first x contained objects
+    MainTurretsFireInSequence = No ; if Yes, main turrets take turns: each fires one shot, then the next one may fire
+    MainTurretSequenceDelay = 0 ; min time in ms between consecutive main turret shots in sequence mode (never the same frame)
     SideTurrets = 2 ; how many turrets are side, must be contained after mainTurrets
     AATurrets = 2 ; how many turrets are aa, must be contained after sideTurrets
     MainTargetingRate = 200     ; how often target for main turrets can change

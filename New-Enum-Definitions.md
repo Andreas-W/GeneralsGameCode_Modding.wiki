@@ -40,6 +40,7 @@ For synced weapons (AutoChooseSources) you can use "SYNC_TO_WEAPON_FOUR", etc.
 ## DeathTypes
 
 * `CHRONO`
+* `BLACK_HOLE` - (used by [RiftSlowDeathBehavior](Objects-&-Modules#riftslowdeathbehavior-new))
 
 ## KindOfs
 
@@ -52,6 +53,7 @@ These kindofs have some hardcoded functions attached to them and should not be u
 * `TELEPORTER` - Used with TeleportAIUpdate module. Required for pathfinding tweaks.
 * `SHOW_PROGRESS_BAR` - Allows the object to show progress bar above healthbar (used for EnergyShields)
 * `NO_ATTACK_WARNING` - Suppresses the "under attack" EVA/radar alarm event when this object is attacked.
+* `IMMUNE_TO_PULL` - Never dragged around by pulling effects such as [RiftSlowDeathBehavior](Objects-&-Modules#riftslowdeathbehavior-new). Still takes their damage.
 
 ### Generic KindOfs
 
@@ -131,6 +133,9 @@ Conditionstates that are used for VTOL aircraft (i.e. JetAIUpdate with NeedsRunw
 
 Conditionstate used for TeleporterAIUpdate
 * `TELEPORT_RECOVER`
+
+Conditionstate set by AnimationSteeringUpdate (`BackwardsCondition = Yes`) while the unit drives in reverse
+* `MOVING_BACKWARDS`
 
 ## WeaponBonus types
 
