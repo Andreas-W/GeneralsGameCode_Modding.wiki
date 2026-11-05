@@ -175,12 +175,12 @@ Used by the object veterancy parameters (`MaxVeterancyLevel`, `ExperienceRequire
 
 ## Rider Slots (Combat Bike)
 
-Extended `RiderChangeContain` from 8 to 16 rider slots. Corresponding enums were added for the new slots (9-16):
+Extended `RiderChangeContain` from 8 to 16 rider slots. Corresponding enums were added for the new slots (9-16). Use these names in INI:
 
-* ArmorSetFlags: `RIDER9` ... `RIDER16`
-* WeaponSetFlags: `RIDER9` ... `RIDER16`
+* WeaponSetFlags: `WEAPON_RIDER9` ... `WEAPON_RIDER16`
 * ModelConditions: `RIDER9` ... `RIDER16`
 * ObjectStatus: `STATUS_RIDER9` ... `STATUS_RIDER16`
+* ArmorSetFlags: `ARMOR_RIDER1` ... `ARMOR_RIDER16` (all 16 are new, used by the optional armor set of a rider line)
 
 See [RiderChangeContain](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Objects-&-Modules#riderchangecontain).
 

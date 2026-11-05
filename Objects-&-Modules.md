@@ -1394,7 +1394,12 @@ Notes:
 
 ## RiderChangeContain
 
-Extended from 8 to 16 rider slots. Additional slots `Rider9` through `Rider16` can now be defined, using the same syntax as `Rider1`-`Rider8`. Corresponding `RIDER9`-`RIDER16` enums were added for ArmorSet/WeaponSet/ModelCondition/ObjectStatus (see [New Enum Definitions](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#rider-slots-combat-bike)).
+Extended from 8 to 16 rider slots. Additional slots `Rider9` through `Rider16` can now be defined, using the same syntax as `Rider1`-`Rider8`. Matching enums were added for the new slots: `WEAPON_RIDER9`-`WEAPON_RIDER16` (WeaponSet), `RIDER9`-`RIDER16` (ModelCondition) and `STATUS_RIDER9`-`STATUS_RIDER16` (ObjectStatus) (see [New Enum Definitions](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/New-Enum-Definitions#rider-slots-combat-bike)).
+
+A rider line takes an optional armor set as its last token (`ARMOR_RIDER1`-`ARMOR_RIDER16`). It is set while that rider is inside and cleared when it leaves; existing lines without it stay valid.
+```
+Rider9 = <RiderTemplate> RIDER9 WEAPON_RIDER9 STATUS_RIDER9 <CommandSet> SET_NORMAL ARMOR_RIDER9
+```
 
 # On-Kill Modules
 
