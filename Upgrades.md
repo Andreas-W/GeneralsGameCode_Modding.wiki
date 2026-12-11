@@ -1,5 +1,11 @@
-# Upgrade.ini
+# This wiki has moved
 
-## Added SilentCompletion parameter
+The modding documentation is now at **https://andreas-w.github.io/GeneralsGameCode_Modding/**.
 
-* `SilentCompletion = No` - When set to yes, completing this upgrade or granting it via Science will not trigger ResearchSounds, Eva Events or text messages.
+This page is now: **[https://andreas-w.github.io/GeneralsGameCode_Modding/ini/upgrade/](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/upgrade/)**
+
+This wiki is no longer updated.
+
+## Where the sections went
+
+- [Added SilentCompletion parameter](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/upgrade/#added-silentcompletion-parameter)

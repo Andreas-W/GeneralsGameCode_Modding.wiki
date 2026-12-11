@@ -1,38 +1,14 @@
-# CommandButton.ini
+# This wiki has moved
 
-This page documents new `CommandButton` command types and parameters.
+The modding documentation is now at **https://andreas-w.github.io/GeneralsGameCode_Modding/**.
 
-## REVERSE_MOVE (New Command)
+This page is now: **[https://andreas-w.github.io/GeneralsGameCode_Modding/ini/command-button/](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/command-button/)**
 
-A new context command that orders the selected unit(s) to move to a clicked ground position **driving in reverse**, instead of turning around first.
+This wiki is no longer updated.
 
-* `Command = REVERSE_MOVE`
+## Where the sections went
 
-It works like `ATTACK_MOVE`/`MOVE`: the player clicks the button, then clicks a target position on the terrain. The unit drives backwards along the whole path (no three-point turn), forcing reverse movement regardless of the [locomotor reverse heuristics](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Locomotor#reverse-backwards-movement).
-
-Example:
-```
-CommandButton Command_ReverseMove
-  Command       = REVERSE_MOVE
-  Options       = NEED_TARGET_POS
-  TextLabel     = CONTROLBAR:ReverseMove
-  ButtonImage   = SCReverseMove
-  CursorName    = Move
-  InvalidCursorName = GenericInvalid
-End
-```
-
-Add the button to the unit's `CommandSet` like any other command button.
-
-**Notes:**
-* Requires a locomotor that can rotate in place / reverse (e.g. `TREADS`, `HOVER`). The reverse speed and behavior are tuned via the [Locomotor backwards-movement parameters](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/Locomotor#reverse-backwards-movement).
-* Plays the normal move voice response.
-* A manual `REVERSE_MOVE` order forces reversing for the entire path. The GameData flag [`ReverseMoveIgnoreAngleThreshold`](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/GameData#reverse-movement) controls whether a manual order reverses regardless of heading.
-
-## Multi-Target Special Powers
-
-CommandButton parameters were added to aim a special power at multiple target points in one activation (`NumberOfTargets`, anchor/target radii, markers, ...). See [Multi-Target Special Powers](https://github.com/Andreas-W/GeneralsGameCode_Modding/wiki/SpecialPowers#multi-target-special-powers).
-
-## Sidebar Button Capacity
-
-A `CommandSet` (sidebar) can now hold up to **32** command buttons, up from the vanilla limit of 18.
+- [CommandButton.ini](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/special-power/#commandbuttonini)
+- [REVERSE_MOVE (New Command)](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/command-button/#reverse_move-new-command)
+- [Multi-Target Special Powers](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/command-button/#multi-target-special-powers)
+- [Sidebar Button Capacity](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/command-button/#sidebar-button-capacity)

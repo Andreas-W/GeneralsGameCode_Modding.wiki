@@ -1,13 +1,7 @@
-# Overview
-TBD
-## Introduction
-Welcome to the GeneralsGameCode_Modding wiki!
+# This wiki has moved
 
-## Goals
-TBD
+The modding documentation is now at **https://andreas-w.github.io/GeneralsGameCode_Modding/**.
 
-# Features
-TBD
+This page is now: **[https://andreas-w.github.io/GeneralsGameCode_Modding/](https://andreas-w.github.io/GeneralsGameCode_Modding/)**
 
-# Contact
-TBD
+This wiki is no longer updated.

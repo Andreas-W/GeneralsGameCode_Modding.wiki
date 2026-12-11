@@ -1,24 +1,13 @@
-# Armor.ini
+# This wiki has moved
 
-## ArmorExtend
-Allows to inherit an Armor set from another one. The parent must be defined before
+The modding documentation is now at **https://andreas-w.github.io/GeneralsGameCode_Modding/**.
 
-### Syntax:
-`ArmorExtend newArmorName ParentArmor`
+This page is now: **[https://andreas-w.github.io/GeneralsGameCode_Modding/ini/armor/](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/armor/)**
 
-this will copy all values from Parent before parsing the new values. Do not use `Armor = DEFAULT` as this will set all damage types to this value and overrides inherited values.
+This wiki is no longer updated.
 
-### Coding example:
-```
-ArmorExtend TruckArmorExtended TruckArmor ; creates new TruckArmorExtended which inherits all values from TruckArmor
-  Armor = SMALL_ARMS 5000% ; set a new value to SMALL_ARMS
-End
-```
+## Where the sections went
 
-ArmorExtend also allows to use ArmorMult instead of armor, this will multiply the armor value inherited by the parent with this factor
-###
-```
-ArmorExtend DozerArmorExtended DozerArmor
-  ArmorMult = EXPLOSION 1%
-End
-```
+- [ArmorExtend](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/armor/#armorextend)
+- [Syntax:](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/armor/#syntax)
+- [Coding example:](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/armor/#coding-example)

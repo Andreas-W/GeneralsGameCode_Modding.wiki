@@ -1,8 +1,11 @@
-# Science.ini
+# This wiki has moved
 
-## Added GrantUpgrades parameters
+The modding documentation is now at **https://andreas-w.github.io/GeneralsGameCode_Modding/**.
 
-* `GrantUpgrades = <Upgrade1> <Upgrade2> ...` ; (multiple entries from Upgrade.ini)
+This page is now: **[https://andreas-w.github.io/GeneralsGameCode_Modding/ini/science/](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/science/)**
 
-When picking the science, this grants the upgrades for the player. OBJECT type upgrades are not possible.
-This will play ResearchCompletion sounds and show the text notification, unless the Upgrade has SilentCompletion (or no description text defined)
+This wiki is no longer updated.
+
+## Where the sections went
+
+- [Added GrantUpgrades parameters](https://andreas-w.github.io/GeneralsGameCode_Modding/ini/science/#added-grantupgrades-parameters)
